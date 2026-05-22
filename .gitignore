@@ -1,0 +1,17 @@
+.DS_Store
+.zed
+.zed/*.json
+CLAUDE.md
+build/
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.pdf

@@ -1,0 +1,47 @@
+% !TEX program = lualatex
+% 河南农业大学本科毕业论文模板
+% 编译方式：lualatex -> biber -> lualatex -> lualatex
+\documentclass[a4paper,zihao=-4,fontset=none]{ctexart}
+\usepackage{hau-thesis}
+
+% ==================== 参考文献数据库 ====================
+\addbibresource{../ref/references.bib}
+
+% ==================== 元数据 ====================
+\newcommand{\thesistitle}{不同质地潮土夏玉米推荐施肥效应研究}
+\newcommand{\thesistitleEN}{Effects of Recommend Fertilization on Summer Maize in Different Textures Chao Soil}
+\newcommand{\schoolname}{河南农业大学}
+\newcommand{\department}{农学院}
+\newcommand{\studentname}{×××}
+\newcommand{\stuid}{×××××××××}
+\newcommand{\major}{农学}
+\newcommand{\advisor}{×××\quad 教授}
+\newcommand{\submitdate}{二〇二二年五月十日}
+
+% ==================== 文档 ====================
+\begin{document}
+
+% ---- 封面 ----
+\input{cover}
+
+% ---- 目录（罗马页码） ----
+\pagenumbering{Roman}
+\input{toc}
+
+% ---- 摘要 ----
+\input{abstract}
+
+% ---- 正文（阿拉伯页码） ----
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\input{intro}
+\input{chap01}
+\input{chap02}
+
+% ---- 参考文献 ----
+\input{references}
+
+% ---- 致谢 ----
+\input{acknowledgements}
+
+\end{document}

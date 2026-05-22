@@ -1,0 +1,402 @@
+% This LaTeX document needs to be compiled with XeLaTeX.
+\documentclass[
+  10
+]{article}
+\usepackage[margin=2cm,includehead=true,includefoot=true,centering,]{geometry}
+\usepackage{xcolor}
+\usepackage{ucharclasses}
+\usepackage{hyperref}
+\usepackage{amsmath,amssymb}
+\usepackage{amsfonts}
+\usepackage[version=4]{mhchem}
+\usepackage{stmaryrd}
+\usepackage{bbold}
+\usepackage{polyglossia}
+\usepackage{fontspec}
+\usepackage{ctex}
+\usepackage[export]{adjustbox}
+\usepackage{tabularx}
+\usepackage{booktabs}
+
+\usepackage{setspace}
+\setstretch{1.2}
+
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+\hypersetup{colorlinks=true, linkcolor=blue, filecolor=magenta, urlcolor=cyan,}
+\urlstyle{same}
+
+\usepackage{colortbl}
+\definecolor{table-row-color}{HTML}{999999}
+\definecolor{table-rule-color}{HTML}{999999}
+%\arrayrulecolor{black!40}
+\arrayrulecolor{table-rule-color}     % color of \toprule, \midrule, \bottomrule
+\setlength{\aboverulesep}{0pt}
+\setlength{\belowrulesep}{0pt}
+
+
+\setotherlanguages{english}
+\IfFontExistsTF{Source Han Serif CN}
+{\newfontfamily\chinesefont{Source Han Serif CN}}
+{\IfFontExistsTF{Noto Serif CJK SC}
+  {\newfontfamily\chinesefont{Noto Serif CJK SC}}
+  {\IfFontExistsTF{SimSun}
+    {\newfontfamily\chinesefont{SimSun}}
+    {\IfFontExistsTF{FangSong}
+      {\newfontfamily\chinesefont{FangSong}}
+      {\newfontfamily\chinesefont{Arial Unicode MS}}
+}}}
+\IfFontExistsTF{Times New Roman}
+{\newfontfamily\englishfont{Times New Roman}}
+{\IfFontExistsTF{Liberation Serif}
+  {\newfontfamily\englishfont{Liberation Serif}}
+  {\IfFontExistsTF{DejaVu Serif}
+    {\newfontfamily\englishfont{DejaVu Serif}}
+    {\newfontfamily\englishfont{Arial}}
+}}
+
+
+\author{}
+\date{}
+
+\begin{document}
+
+
+\section{河南农业⼤学本科学位论⽂撰写格式、打印要求}\label{ux6cb3ux5357ux519cux4e1aux5b66ux672cux79d1ux5b66ux4f4dux8bbaux64b0ux5199ux683cux5f0fux6253ux5370ux8981ux6c42}
+
+\section{⼀、论⽂封⾯}\label{ux8bbaux5c01}
+
+封⾯中中⽂题⽬为⼩ 2 ⿊体加粗居中，英⽂题⽬为⼩ 2 号 Times New Roman
+加粗居中，其他所填内容为⼩
+3号宋体居中，横线要对⻬。撰写⽇期⽤⼤写，○在``插⼊''→``特殊符号''
+→``单位符号''中选择。
+
+\section{⼆、⽬录}\label{ux5f55}
+
+3号⿊体居中，两个字中间空两格，上⾯空⼀⾏，段前 0⾏、段后
+1.5⾏，1.5倍⾏距，所有⻚码右端对⻬（⾃动⽣成⽬录，只显示三级⽬录，⽬录内容⽤⼩4号宋体，1.5
+倍⾏距）。
+
+\section{三、中英⽂摘要、关键词}\label{ux4e09ux4e2dux82f1ux6458ux8981ux5173ux952eux8bcd}
+
+摘要：3号⿊体居中，两个字中间空两格，上⾯空⼀⾏，1.5倍⾏距，⼀级标题（内容⽤
+5 号宋体，⾏间距固定值 20 磅）。
+
+关键词：5 号⿊体加粗（内容⽤ 5 号宋体，⾏间距固定值 20 磅）。
+
+Abstract：3 号 Times New Roman 加粗居中，上⾯空⼀⾏，1.5
+倍⾏距，⼀级标题（内容⽤ 5 号 Times New Roman，⾏间距固定值 20 磅）。
+
+Key words：5 号 Times New Roman 加粗（内容⽤ 5 号 Times New Roman）。
+
+\section{四、主体部分}\label{ux56dbux4e3bux4f53ux90e8ux5206}
+
+\section{（⼀）毕业论⽂各章节应有序号，序号⽤阿拉伯数字编码，层次格式为：}\label{ux6bd5ux4e1aux8bbaux5404ux7ae0ux8282ux5e94ux6709ux5e8fux53f7ux5e8fux53f7ux963fux62c9ux4f2fux6570ux5b57ux7f16ux7801ux5c42ux6b21ux683cux5f0fux4e3a}
+
+1 ××××(⼀级标题，4 号⿊体，居左)
+
+×××××××××××××××××××(空两格，内容⽤ 5 号宋体)。
+
+1.1 ××××(⼆级标题，⼩ 4 号⿊体，居左)
+
+×××××××××××××××××××(空两格，内容⽤ 5 号宋体)。
+
+1.1.1 ××××(三级标题，5 号⿊体，居左)
+
+××××××××××××××××××(空两格，内容⽤ 5 号宋体)。
+
+1.1.1.1 ××××(四级标题，5 号⿊体，居左)
+
+××××××××××××××××××(空两格，内容⽤ 5 号宋体)
+
+四级标题以下以（1）及1）表示。
+
+所有标题中⽂字和序号之间空⼀格。
+
+\section{（⼆）论⽂正⽂⽤ 5 号宋体，⾏间距以固定值 20
+磅为宜（表格除外），两端对⻬。正⽂所有数字和字⺟均使⽤ Times New Roman
+字体，各级标题、图名、表名中的数字和字⺟除外。}\label{ux8bbaux6b63-5-ux53f7ux5b8bux4f53ux95f4ux8dddux4ee5ux56faux5b9aux503c-20-ux78c5ux4e3aux5b9cux8868ux683cux9664ux5916ux4e24ux7aefux5bf9ux6b63ux6240ux6709ux6570ux5b57ux548cux5b57ux5747ux4f7f-times-new-roman-ux5b57ux4f53ux5404ux7ea7ux6807ux9898ux56feux540dux8868ux540dux4e2dux7684ux6570ux5b57ux548cux5b57ux9664ux5916}
+
+\section{（三）论⽂中的图、表}\label{ux4e09ux8bbaux4e2dux7684ux56feux8868}
+
+1.⽂中图、表应有⾃明性，且随⽂出现，须注明图名、表名，按顺序标明序号如``表
+1、表 2\ldots\ldots'' ``图 1、图 2\ldots\ldots''。
+
+2.⽂中只有⼀个表（或⼀个图）均不加表（图）序。
+
+3.图序、图名应放在插图下⽅，居中，图序与图名之间空⼀个字，字体为⼩ 5
+号⿊体。``图注'' ⼩ 5
+楷体，应排在图的下⾯（图序上⾯），各条说明可连排，其中间加分号，末尾⼀条不加标点。图⽚要求清晰度⾼，并右击图⽚，选择``⽂字环绕''
+---``嵌⼊型''。
+
+4.表格的表序和表名应放在表格的上部，居中排印，表序与表名之间空⼀个字，字体为⼩
+5 号⿊体。表格内内容字体为⼩ 5 号宋体（内容数字⽤⼩5 号 Times New
+Roman）。表格统⼀使⽤三线表，顶线和底线为粗线，栏⽬线为细线，⼀般要求上下线为
+1.5 磅,中间线要求为 0.5 磅。``表注''⼩ 5
+楷体，排在表下，左起空⼆字，末尾加标点。
+
+5.图与图序、图名，表与表序、表名为⼀个整体，不得拆开排版为两⻚。当⻚空⽩不够排版图或表整体时，可将其后⽂字部分提前，将图或表移⾄次⻚最前⾯。
+
+\section{（四）引⽂标示}\label{ux56dbux5f15ux6807ux793a}
+
+第⼀种⽅式：引⽂标示应全⽂统⼀，采⽤⽅括号上标的形式置于所引内容最末句的右上⻆，引⽂编号⽤阿拉伯数字置于半⻆⽅括号中，⽤五号
+TimesNew Roman 字体，如：``\ldots 因素之⼀{[}3{]} ''。
+
+第⼆种⽅式：引⽂标示应全⽂统⼀，在所引内容末按``著者，出版年制''注录：
+
+1.中英⽂⽂献中独⽴作者的⽂献在⽂中的引⽤格式如下：如（韩兴国，2000）、（Pickett，1989）；两个作者的⽂献在⽂中引⽤格式：如：（⻢克平和陈灵芝，1999）、（Jone
+\& Peter，2001）；多个作者⽂献在⽂中的引⽤格式如下：如：（⻢克平
+等，2000）、（Jone et
+al.，2001）。⽂献如在⽂中叙述中引⽤，独⽴作者的⽂献引⽤格式为：韩兴国（2000）\ldots\ldots；两个作者
+的 ⽂ 献 引 ⽤ 格 式 为 ： ⻢ 克 平 和 陈 灵 芝 （ 1999） \ldots{}
+\ldots{} ； 或 Jone 和
+Peter（2001）\ldots\ldots；多个作者的⽂献引⽤格式为：⻢克平等（2000）\ldots\ldots。
+
+2.同⼀作者⽂献在⽂中同⼀处引⽤，不同的年代⽤逗号分开，并按年代排序，引⽤格式为：如：对⻓⽩⼭主要⽣态系统中地⾯⽣、树⽣苔藓植物分布格局与环境因⼦的关系进⾏了系统研究（郭⽔良，1999，2000，2001）。
+
+3.不同作者⽂献在⽂中同⼀处引⽤，按⽂章年代排序，格式如下：如：研究了群落的数量分类和排序（阳含煦
+等，1985；钱宏，1990）。
+
+4.参考⽂献中著录同⼀作者在同⼀年出版的多篇⽂献时，出版年后应⽤⼩写字⺟
+a，b，c\ldots 区别。
+
+\section{（五）公式}\label{ux4e94ux516cux5f0f}
+
+公式应另起⼀⾏居中，统⼀⽤公式编辑器编辑。公式与编号之间不加虚线。公式较⻓时应在``＝''前转⾏或在``＋、－、×、÷''运算符号处转⾏，等号或运算符号应在转⾏后的⾏⾸，公式的编号⽤括号括起来放在公式右边⾏
+
+末，按顺序进⾏编号。
+
+\section{五、参考⽂献}\label{ux4e94ux53c2ux8003ux732e}
+
+4 号⿊体居中，上⾯空⼀⾏，另起⼀⻚，1.5倍⾏距 （内容⽂字⽤ 5
+号宋体，数字字⺟为 Times New Roman，⾏间距固定值 20 磅）。
+
+（⼀）如果按第⼀种⽅式的引⽂标示，参考⽂献的序号左顶格，以⽂献在整个论⽂中出现的次序⽤{[}1{]}、{[}2{]}、{[}3{]}\ldots\ldots 形式统⼀排序、依次列出。
+
+（⼆）如果按第⼆种⽅式的引⽂标示，先排英⽂参考⽂献（按⾸字⺟英⽂字⺟顺序排列），再排中⽂参考⽂献（第⼀作者姓⽒⾸字⺟按字⺟顺序排列）。
+
+\section{六、致谢}\label{ux516dux81f4ux8c22}
+
+3
+号⿊体居中，两个字之间空两格，上⾯空⼀⾏，另起⼀⻚，1.5倍⾏距，⼀级标题
+（内容⽤⼩ 4 号宋体，⾏间距固定值 20 磅）。
+
+\section{七、⻚码}\label{ux4e03ux7801}
+
+封⾯不编⻚码。中⽂摘要和英⽂摘要⻚码⽤
+I,II,III\ldots\ldots⻚⾯底端居中连续编码，正⽂部分⽤
+1，2，3\ldots\ldots⻚⾯底端居中连续编码。
+
+\section{⼋、⻚⾯格式、打印}\label{ux683cux5f0fux6253ux5370}
+
+A4 版⾯，⻚边距上 2.5cm、下 2.5cm、左 3cm、右 3cm。
+
+A4 纸单⾯激光打印，然后复印或胶印并左边装订。
+
+\section{九、其他说明}\label{ux4e5dux5176ux4ed6ux8bf4ux660e}
+
+外语专业、设计专业的论⽂撰写格式，可结合本专业及相应论⽂的⽂体特点做适当调整，但需要按上述所示四级标题撰写。
+
+\section{河南农業大學}\label{ux6cb3ux5357ux519cux696dux5927ux5b78}
+
+\section{本科⽣毕业论⽂（设计）}\label{ux672cux79d1ux6bd5ux4e1aux8bbaux8bbeux8ba1}
+
+\section{不同质地潮⼟夏⽟⽶推荐施肥效应研究}\label{ux4e0dux540cux8d28ux5730ux6f6eux590fux63a8ux8350ux65bdux80a5ux6548ux5e94ux7814ux7a76}
+
+\section{Effects of Recommend Fertilization on Summer maize in Different
+Textures Chao
+Soil}\label{effects-of-recommend-fertilization-on-summer-maize-in-different-textures-chao-soil}
+
+学 院
+
+学⽣姓名
+
+学 号
+
+专 业
+
+指导教师
+
+撰写⽇期：⼆〇⼆⼆年五⽉⼗⽇
+
+\section{⽬ 录}\label{ux5f55-1}
+
+\section{摘 要..}\label{ux6458-ux8981..}
+
+\section{Abstract..}\label{abstract..}
+
+引 ⾔.
+
+2 材料与⽅法.
+
+2.1 试验基地.
+
+2.1.1 试验基地情况.
+
+3 结果与讨论.
+
+3.1 推荐施肥对夏⽟⽶收获指数的影响.
+
+3.2 推荐施肥对夏⽟⽶蛋⽩质产量的影响.
+
+3.3 结论.
+
+\section{参考⽂献.}\label{ux53c2ux8003ux732e.}
+
+\section{致 谢.. 4·················.·}\label{ux81f4-ux8c22..-4.}
+
+\section{摘 要}\label{ux6458-ux8981}
+
+在河南省砂壤、中壤和粘壤质潮⼟上采⽤⽥间试验研究了 Nutrient
+Expert（NE）和 ASI 法推荐施肥对夏⽟⽶产量和经济效益的影响及基于 NE
+推荐施肥的氮磷钾肥利⽤效率。结果表明，三种质地⼟壤夏⽟⽶推荐施肥均显著增产，夏⽟⽶产量、纯收益和蛋⽩质产量均表现为粘壤＞中壤＞砂壤，NE推荐施肥产投⽐最⾼，其次是ASI推荐施肥，推荐施肥显著增加了夏⽟⽶植株养分积累量，促进籽粒产量和蛋⽩质产量的提⾼。NE
+推荐施肥在砂壤、中壤和粘壤上⽐农⺠习惯施肥分别增产 7.22\%、3.84\%和
+11.32\%，ASI 推荐施肥分别增产 13.44\%、10.60\%和 11.20\%。基于
+NE推荐施肥夏⽟⽶施氮增产效应最⼤，氮肥农学效率、氮磷和钾肥利⽤率均表现为粘壤＞中壤＞砂壤，磷、钾肥农学效率均表现为砂壤＞粘壤＞中壤，三种质地⼟壤的肥料农学效率均表现为磷肥＞钾肥＞氮肥。
+
+关键词：夏⽟⽶；⼟壤质地；ASI 法推荐施肥
+
+\section{Abstract}\label{abstract}
+
+In order to study the effects of Nutrient Expert（NE）and ASI recommend
+fertilization on summer maize yield and economic benefit ， N, P and K
+fertilization efficiency based on NE recommend fertilization，field
+experiments were conducted on Sand soil, loam and sticky soil mass chao
+soil in Henan Province. The result showed that the recommend
+fertilization could increase maize yield significantly on three
+different soil textures，Summer maize yield, economic benefits and
+protein yields all performed for sticky soil \textgreater{} loam
+\textgreater{} sand loam, the VCR of NE recommend fertilization is
+highest, then is ASI recommend fertilization. Recommend fertilization
+can significant increase plant nutrients accumulation, which benefiting
+for grain and protein yield. Compared with Farmers fertilization, NE
+recommend fertilization increased by 7.22\%, 3.84\% and 11.32\% in sand
+loam, loam and sticky soil respectively, and NE recommend fertilization
+were 13.44\%, 10.60\% and 11.20\%. The N fertilizer can increase yield
+most significantly based on NE recommend fertilization, N agronomic
+efficiency, N, P and K fertilizer efficiency all showed sticky soil
+\textgreater{} loam \textgreater{} sand loam, P, K agronomic efficiency
+were sand loam \textgreater{} sticky soil \textgreater{} loam，the
+fertilizer agronomic efficiency all showed P fertilizer \textgreater{} K
+fertilizer\textgreater{} N fertilizer in three soil textures.
+
+Key words：Summer maize；Soil texture；ASI recommend fertilization
+
+\section{1 引⾔}\label{ux5f15}
+
+⽟⽶已发展为我国第⼀⼤粮⻝作物，提⾼⽟⽶产量对保障国家粮⻝安全具有重要意义。⽟⽶⾼产与⽟⽶品种特性有关，还受环境条件和栽培措施的影响{[}1-2{]}。当前，⽟⽶施肥仍存在重施氮磷肥、轻施或不施钾肥、施肥过量、施肥\ldots\ldots（5号宋体）
+
+\section{2 材料与⽅法}\label{ux6750ux6599ux4e0eux6cd5}
+
+\section{2.1 试验基地}\label{ux8bd5ux9a8cux57faux5730}
+
+\section{2.1.1 试验基地情况}\label{ux8bd5ux9a8cux57faux5730ux60c5ux51b5}
+
+试验⽥分别设在河南省新郑市、睢县、鹤壁市，⼟壤质地分别是砂壤质、中壤质、粘壤质潮⼟。前茬种植作物均为冬⼩⻨，⼟壤基本农化性状⻅表1。
+
+表1 供试⼟壤农化性质
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}|l|l|l|l|l|l|l|@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\hline
+试验地点 & pH & 有机质(g/kg) & 土壤全氮(g/kg) & 碱解氮(mg/kg) &
+速效磷(mg/kg) & 速效钾(mg/kg) \\
+\hline
+新郑 & 7.92 & 14.16 & 0.15 & 53.64 & 14.39 & 91.52 \\
+\hline
+睢县 & 8.38 & 14.07 & 0.19 & 62.17 & 12.84 & 96.40 \\
+\hline
+鹤壁 & 8.19 & 17.68 & 0.22 & 64.89 & 18.94 & 128.76 \\
+\hline
+\end{longtable}
+}
+
+注：表中PH为ASI法测得，其他指标为常规⽅法测得。
+
+\section{3 结果与讨论}\label{ux7ed3ux679cux4e0eux8ba8ux8bba}
+
+\section{3.1
+推荐施肥对夏⽟⽶收获指数的影响}\label{ux63a8ux8350ux65bdux80a5ux5bf9ux590fux6536ux83b7ux6307ux6570ux7684ux5f71ux54cd}
+
+收获指数反映了光合产物在籽粒和营养器官之间的分配策略{[}20-21{]}。从图 1
+可以看出，砂壤上FP收获指数最⾼，中壤上是OPT＊，⽽粘壤上则是OPT最⾼；砂壤和中壤上OPT
+、OPT＊和 FP 的收获指数⽆显著差异，粘壤上 OPT 收获指数⽐ FP 显著增加了
+13.33\%。可⻅，不同推荐施肥⽅案在不同质地⼟壤上对收获指数影响不同，
+OPT＊在中壤上可促进夏⽟⽶经济产量的形成，⽽ OPT
+在粘壤上对籽粒形成有较好的促进作⽤。
+
+\pandocbounded{\includegraphics[keepaspectratio,alt={image}]{images/c72cca1f1829e9043258d71aca8ae05b398ec014106c09bd08cf84b5297cf5aa.jpg}}
+
+图1 不同⼟壤质地上推荐施肥对夏⽟⽶收获指数的影响
+
+\section{3.2
+推荐施肥对夏⽟⽶蛋⽩质产量的影响}\label{ux63a8ux8350ux65bdux80a5ux5bf9ux590fux86cbux8d28ux4ea7ux91cfux7684ux5f71ux54cd}
+
+从图2可以看出，各施肥处理的蛋⽩质产量均表现为粘壤\textgreater 中壤\textgreater 砂壤，且OPT＊蛋⽩质产量最⾼。三种质地⼟壤上OPT与FP蛋⽩质产量差异均不显著，OPT＊蛋⽩质产量⽐FP在砂壤、中壤和粘壤上分别增加了37.80\%、14.94\%和6.86\%，其中砂壤和中壤上达到差异显著⽔平，只有在粘壤上OPT＊蛋⽩质产量⽐OPT显著增加了12.98\%。粘壤上OPT蛋⽩质产量较中壤和砂壤分别增加了35.53\%和54.19\%，
+OPT＊分别增加了42.45\%和54.19\%。两种推荐施肥在砂壤和中壤上均优于农⺠习惯施肥，平衡施肥有利于蛋⽩质产量的提⾼。
+
+\pandocbounded{\includegraphics[keepaspectratio,alt={image}]{images/7d2ed5b0e0e576113598461eaa3e042fdf11af09ef6af3fb35b4db29083477f8.jpg}}
+
+图2 不同⼟壤质地上不同处理对蛋⽩质产量的影响
+
+\section{3.3 结论}\label{ux7ed3ux8bba}
+
+\section{参考⽂献}\label{ux53c2ux8003ux732e}
+
+{[}1{]}
+刘淑云，董树亭，胡昌浩，等．⽟⽶产量和品质与⽣态环境的关系{[}J{]}．作物学报，2005，31(5)：571-576．
+
+{[}2{]}
+刘淑云．不同施肥制度对夏⽟⽶产量与品质形成的影响及其⽣理机制{[}D{]}．泰安：⼭东农业⼤学，2005．
+
+{[}3{]}
+汪黎明，孟昭东，⻬世军．中国⽟⽶遗传育种{[}M{]}．上海：上海科学技术出版社，2020：2-3.
+
+\section{致 谢}\label{ux81f4-ux8c22}
+
+衷⼼感谢导师
+
+\end{document}
