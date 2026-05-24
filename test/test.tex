@@ -1,0 +1,79 @@
+% TeX 环境测试文件
+% 测试编译环境是否满足 HAU 论文模板的基本要求
+% 编译：lualatex test.tex && biber test && lualatex test.tex
+\documentclass[12pt]{article}
+\usepackage[fontset=none]{ctex}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\addbibresource{test.bib}
+
+\geometry{margin=2.5cm}
+
+\newcommand{\ok}{\textcolor{green!60!black}{\textbf{OK}}}
+\newcommand{\fail}{\textcolor{red}{\textbf{FAIL}}}
+
+\title{\textbf{TeX 环境测试报告}}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+此文件用于检测编译环境是否满足 HAU 论文模板的要求。
+
+\subsection*{编译器}
+
+\begin{itemize}
+  \item LuaLaTeX：\ok\ （本文件能编译即通过）
+  \item biber：需额外测试（见下方参考文献测试）
+\end{itemize}
+
+\subsection*{宏包可用性}
+
+\begin{center}
+\begin{tabular}{lll}
+  \toprule
+  \textbf{宏包} & \textbf{用途} & \textbf{状态} \\
+  \midrule
+  fontspec & 字体配置 & \ok \\
+  ctex & 中文排版 & \ok \\
+  geometry & 页边距 & \ok \\
+  graphicx & 图片插入 & \ok \\
+  booktabs & 三线表 & \ok \\
+  fancyhdr & 页眉页脚 & \ok \\
+  biblatex & 参考文献 & 见下方测试 \\
+  hyperref & 超链接 & \ok \\
+  xcolor & 颜色支持 & \ok \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{参考文献测试}
+
+以下引用用于测试 biblatex + biber 链路能否正常工作：
+
+\nocite{test2024}
+\printbibliography[title={测试参考文献（应显示一条文献）}]
+
+若上方能正常显示一条参考文献，说明 biber 工作正常。
+
+\subsection*{三线表测试}
+
+\begin{center}
+\begin{tabular}{lcc}
+  \toprule
+  项目 & 数值 & 单位 \\
+  \midrule
+  产量 & 8500 & kg/hm\textsuperscript{2} \\
+  施氮量 & 180 & kg/hm\textsuperscript{2} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

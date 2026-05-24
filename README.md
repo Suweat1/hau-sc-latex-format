@@ -1,6 +1,8 @@
 # HAU-SC-LaTeX-Format
 
-河南农业大学本科毕业论文 LaTeX 模板，严格遵循学校官方格式要求。
+河南农业大学软件学院本科毕业论文 LaTeX 模板，严格遵循学校官方格式要求。
+
+**模板格式参考来源**：[本科论文撰写要求.pdf](https://rjxy.henau.edu.cn/zlxz.htm)（河南农业大学软件学院 资料下载）
 
 ## 功能
 
@@ -19,6 +21,19 @@
 
 - TeX Live 2024+（含 LuaLaTeX）
 - 字体：Fandol（TeX Live 自带）或 macOS 系统宋体/黑体/楷体 + Times New Roman
+
+### 环境测试（建议首次使用前运行）
+
+```bash
+cd test
+# 1. 测试 TeX 环境（LuaLaTeX + biber + 宏包）
+latexmk test.tex
+
+# 2. 测试字体是否齐全（宋体、黑体、楷体、Times New Roman）
+latexmk font_test.tex
+```
+
+两项测试均无报错、PDF 正常输出即可编译本模板。测试产物输出在 `test/out/`。
 
 ### 编译
 
@@ -86,8 +101,12 @@ latexmk -c
 │   └── references.bib          # 参考文献数据库
 ├── res/                        # 图片资源
 ├── code/                       # 示例代码文件
-├── build/                      # 编译输出
-└── MinerU_latex_hau.tex        # 格式规范参考（原始 PDF 转换）
+├── test/                       # 环境与字体测试
+│   ├── test.tex                # TeX 环境测试（LuaLaTeX + biber + 宏包）
+│   ├── test.bib                # 测试用参考文献
+│   ├── font_test.tex           # 字体可用性测试（宋体/黑体/楷体/Times New Roman）
+│   └── .latexmkrc              # 测试专用 latexmk 配置（产物输出到 test/out/）
+└── build/                      # 编译输出
 ```
 
 ## 格式速查

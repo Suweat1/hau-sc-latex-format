@@ -1,0 +1,154 @@
+% 字体测试文件
+% 测试操作系统中是否具备模板所需的全部字体
+% 编译：latexmk font_test.tex
+\documentclass[12pt]{article}
+\usepackage[fontset=none]{ctex}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{xcolor}
+\geometry{margin=2.5cm}
+
+\newcommand{\ok}{\textcolor{green!60!black}{\textbf{OK}}}
+\newcommand{\fail}{\textcolor{red}{\textbf{MISSING}}}
+
+% ==================== 字体设置（与 hau-thesis.sty 一致） ====================
+
+% 英文字体
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}}
+  {\IfFontExistsTF{Liberation Serif}
+    {\setmainfont{Liberation Serif}}
+    {\setmainfont{DejaVu Serif}}}
+
+% 宋体
+\IfFontExistsTF{FandolSong}
+  {\setCJKmainfont{FandolSong}[BoldFont=FandolSong-Bold]}
+  {\IfFontExistsTF{Songti SC}
+    {\setCJKmainfont{Songti SC}[BoldFont=Songti SC Bold]}
+    {\IfFontExistsTF{STSong}
+      {\setCJKmainfont{STSong}}
+      {\IfFontExistsTF{Noto Serif CJK SC}
+        {\setCJKmainfont{Noto Serif CJK SC}}
+        {\setCJKmainfont{SimSun}}}}}
+
+% 黑体
+\IfFontExistsTF{FandolHei}
+  {\setCJKsansfont{FandolHei}[BoldFont=FandolHei-Bold]}
+  {\IfFontExistsTF{Heiti SC}
+    {\setCJKsansfont{Heiti SC}[BoldFont=Heiti SC Medium]}
+    {\IfFontExistsTF{STHeiti}
+      {\setCJKsansfont{STHeiti}}
+      {\IfFontExistsTF{Noto Sans CJK SC}
+        {\setCJKsansfont{Noto Sans CJK SC}}
+        {\setCJKsansfont{SimHei}}}}}
+
+% 楷体
+\IfFontExistsTF{FandolKai}
+  {\setCJKmonofont{FandolKai}}
+  {\IfFontExistsTF{Kaiti SC}
+    {\setCJKmonofont{Kaiti SC}[BoldFont=Kaiti SC Bold]}
+    {\IfFontExistsTF{STKaiti}
+      {\setCJKmonofont{STKaiti}}
+      {\setCJKmonofont{AR PL UKai CN}}}}
+
+% 定义字体切换命令
+\newCJKfontfamily\songti{FandolSong}[BoldFont=FandolSong-Bold]
+\newCJKfontfamily\heiti{FandolHei}[BoldFont=FandolHei-Bold]
+\newCJKfontfamily\kaiti{FandolKai}
+
+\IfFontExistsTF{FandolSong}{}{
+  \IfFontExistsTF{Songti SC}
+    {\renewCJKfontfamily\songti{Songti SC}[BoldFont=Songti SC Bold]}
+    {\renewCJKfontfamily\songti{STSong}}}
+\IfFontExistsTF{FandolHei}{}{
+  \IfFontExistsTF{Heiti SC}
+    {\renewCJKfontfamily\heiti{Heiti SC}[BoldFont=Heiti SC Medium]}
+    {\renewCJKfontfamily\heiti{STHeiti}}}
+\IfFontExistsTF{FandolKai}{}{
+  \IfFontExistsTF{Kaiti SC}
+    {\renewCJKfontfamily\kaiti{Kaiti SC}}
+    {\renewCJKfontfamily\kaiti{STKaiti}}}
+
+% ==================== 字体可用性检测 ====================
+
+\newcommand{\songstatus}{\fail}
+\newcommand{\heistatus}{\fail}
+\newcommand{\kaistatus}{\fail}
+\newcommand{\tnrstatus}{\fail}
+
+\IfFontExistsTF{FandolSong}{\renewcommand{\songstatus}{FandolSong (\ok)}}{}
+\IfFontExistsTF{Songti SC}{\renewcommand{\songstatus}{Songti SC (\ok)}}{}
+\IfFontExistsTF{STSong}{\renewcommand{\songstatus}{STSong (\ok)}}{}
+\IfFontExistsTF{SimSun}{\renewcommand{\songstatus}{SimSun (\ok)}}{}
+\IfFontExistsTF{Source Han Serif CN}{\renewcommand{\songstatus}{Source Han Serif CN (\ok)}}{}
+\IfFontExistsTF{Noto Serif CJK SC}{\renewcommand{\songstatus}{Noto Serif CJK SC (\ok)}}{}
+
+\IfFontExistsTF{FandolHei}{\renewcommand{\heistatus}{FandolHei (\ok)}}{}
+\IfFontExistsTF{Heiti SC}{\renewcommand{\heistatus}{Heiti SC (\ok)}}{}
+\IfFontExistsTF{STHeiti}{\renewcommand{\heistatus}{STHeiti (\ok)}}{}
+\IfFontExistsTF{SimHei}{\renewcommand{\heistatus}{SimHei (\ok)}}{}
+\IfFontExistsTF{Source Han Sans CN}{\renewcommand{\heistatus}{Source Han Sans CN (\ok)}}{}
+\IfFontExistsTF{Noto Sans CJK SC}{\renewcommand{\heistatus}{Noto Sans CJK SC (\ok)}}{}
+
+\IfFontExistsTF{FandolKai}{\renewcommand{\kaistatus}{FandolKai (\ok)}}{}
+\IfFontExistsTF{STKaiti}{\renewcommand{\kaistatus}{STKaiti (\ok)}}{}
+\IfFontExistsTF{Kaiti SC}{\renewcommand{\kaistatus}{Kaiti SC (\ok)}}{}
+\IfFontExistsTF{KaiTi}{\renewcommand{\kaistatus}{KaiTi (\ok)}}{}
+
+\IfFontExistsTF{Times New Roman}{\renewcommand{\tnrstatus}{Times New Roman (\ok)}}{}
+\IfFontExistsTF{Liberation Serif}{\renewcommand{\tnrstatus}{Liberation Serif (\ok)}}{}
+\IfFontExistsTF{DejaVu Serif}{\renewcommand{\tnrstatus}{DejaVu Serif (\ok)}}{}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries 字体可用性测试报告}
+\end{center}
+
+\vspace{1em}
+
+此文件用于检测本操作系统是否具备 HAU 论文模板所需的全部字体。
+
+\subsection*{必需字体检测}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+  \hline
+  \textbf{字体} & \textbf{用途} & \textbf{状态} \\
+  \hline
+  宋体（Song） & 正文 & \songstatus \\
+  \hline
+  黑体（Hei） & 标题 & \heistatus \\
+  \hline
+  楷体（Kai） & 图注、表注 & \kaistatus \\
+  \hline
+  Times New Roman & 正文数字/英文 & \tnrstatus \\
+  \hline
+\end{tabular}
+\end{center}
+
+\subsection*{字体渲染验证}
+
+请确认以下文字能正常显示，无缺字、无方框：
+
+\bigskip
+
+{\songti\textbf{宋体（正文）：}河南农业大学本科毕业论文模板，1234567890 ABCDEFabcdef}
+
+\bigskip
+
+{\heiti\textbf{黑体（标题）：}河南农业大学本科毕业论文模板，1234567890 ABCDEFabcdef}
+
+\bigskip
+
+{\kaiti\textbf{楷体（图注）：}河南农业大学本科毕业论文模板，1234567890}
+
+\bigskip
+
+\textbf{Times New Roman：}The quick brown fox jumps over the lazy dog. 0123456789
+
+\bigskip
+
+若全部显示正常，说明字体环境已就绪，可直接编译主模板。
+
+\end{document}
