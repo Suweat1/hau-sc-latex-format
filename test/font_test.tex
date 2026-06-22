@@ -51,23 +51,41 @@
       {\setCJKmonofont{STKaiti}}
       {\setCJKmonofont{AR PL UKai CN}}}}
 
-% 定义字体切换命令
-\newCJKfontfamily\songti{FandolSong}[BoldFont=FandolSong-Bold]
-\newCJKfontfamily\heiti{FandolHei}[BoldFont=FandolHei-Bold]
-\newCJKfontfamily\kaiti{FandolKai}
+% 定义字体切换命令（仅在字体存在时加载，缺失时退化为 \relax，
+% 以保证缺字环境下诊断报告仍能正常输出，便于用户排查）
+\IfFontExistsTF{FandolSong}
+  {\newCJKfontfamily\songti{FandolSong}[BoldFont=FandolSong-Bold]}
+  {\IfFontExistsTF{Songti SC}
+    {\newCJKfontfamily\songti{Songti SC}[BoldFont=Songti SC Bold]}
+    {\IfFontExistsTF{STSong}
+      {\newCJKfontfamily\songti{STSong}}
+      {\IfFontExistsTF{Noto Serif CJK SC}
+        {\newCJKfontfamily\songti{Noto Serif CJK SC}}
+        {\IfFontExistsTF{SimSun}
+          {\newCJKfontfamily\songti{SimSun}}
+          {\let\songti\relax}}}}}
 
-\IfFontExistsTF{FandolSong}{}{
-  \IfFontExistsTF{Songti SC}
-    {\renewCJKfontfamily\songti{Songti SC}[BoldFont=Songti SC Bold]}
-    {\renewCJKfontfamily\songti{STSong}}}
-\IfFontExistsTF{FandolHei}{}{
-  \IfFontExistsTF{Heiti SC}
-    {\renewCJKfontfamily\heiti{Heiti SC}[BoldFont=Heiti SC Medium]}
-    {\renewCJKfontfamily\heiti{STHeiti}}}
-\IfFontExistsTF{FandolKai}{}{
-  \IfFontExistsTF{Kaiti SC}
-    {\renewCJKfontfamily\kaiti{Kaiti SC}}
-    {\renewCJKfontfamily\kaiti{STKaiti}}}
+\IfFontExistsTF{FandolHei}
+  {\newCJKfontfamily\heiti{FandolHei}[BoldFont=FandolHei-Bold]}
+  {\IfFontExistsTF{Heiti SC}
+    {\newCJKfontfamily\heiti{Heiti SC}[BoldFont=Heiti SC Medium]}
+    {\IfFontExistsTF{STHeiti}
+      {\newCJKfontfamily\heiti{STHeiti}}
+      {\IfFontExistsTF{Noto Sans CJK SC}
+        {\newCJKfontfamily\heiti{Noto Sans CJK SC}}
+        {\IfFontExistsTF{SimHei}
+          {\newCJKfontfamily\heiti{SimHei}}
+          {\let\heiti\relax}}}}}
+
+\IfFontExistsTF{FandolKai}
+  {\newCJKfontfamily\kaiti{FandolKai}}
+  {\IfFontExistsTF{Kaiti SC}
+    {\newCJKfontfamily\kaiti{Kaiti SC}[BoldFont=Kaiti SC Bold]}
+    {\IfFontExistsTF{STKaiti}
+      {\newCJKfontfamily\kaiti{STKaiti}}
+      {\IfFontExistsTF{AR PL UKai CN}
+        {\newCJKfontfamily\kaiti{AR PL UKai CN}}
+        {\let\kaiti\relax}}}}
 
 % ==================== 字体可用性检测 ====================
 

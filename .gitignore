@@ -1,8 +1,26 @@
+# ==================== 系统/编辑器 ====================
 .DS_Store
 .zed
 .zed/*.json
+
+# ==================== 本地配置（不推送远端） ====================
+# CLAUDE.md：仅本地的项目指引，含个人化内容
 CLAUDE.md
-build/
+# MinerU_latex_hau.tex：从学校 PDF 转出的格式参考稿，本地保留方便查阅，不推送
+MinerU_latex_hau.tex
+
+# ==================== 编译产物目录（保留空目录，不追踪内容） ====================
+# src/build/ 与 test/out/ 是 .latexmkrc 的输出目录，必须随仓库存在（否则 latexmk 报错），
+# 因此用 `<dir>/*` 忽略内容、`!<dir>/.gitkeep` 放行占位文件，目录本身得以保留。
+# 注：`<dir>/*` 含中间斜杠，属于"锚定路径"匹配，必须把 src/build 和 test/out 各写一遍——
+# 不能简写为 `build/*`，那只会匹配仓库根的 build/，src/build/ 会漏网。
+src/build/*
+!src/build/.gitkeep
+test/out/*
+!test/out/.gitkeep
+
+# ==================== LaTeX 散落的中间文件 ====================
+# 兜底：当 latexmk 因故在源码目录留下中间文件时，依然不会被误提交
 *.aux
 *.bbl
 *.bcf
@@ -15,4 +33,3 @@ build/
 *.synctex.gz
 *.toc
 *.pdf
-MinerU_latex_hau.tex
