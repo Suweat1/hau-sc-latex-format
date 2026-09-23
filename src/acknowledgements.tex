@@ -3,8 +3,11 @@
 \phantomsection
 \addcontentsline{toc}{section}{致\hspace{2em}谢}
 
+% 官方要求：致谢标题上面空一行
+\vspace*{\baselineskip}
+
 {
-\sanhao\heiti\centering
+\zihao{3}\heiti\centering
 致\hspace{2em}谢
 \par
 }
@@ -12,8 +15,8 @@
 \vspace{\baselineskip}
 
 {
-\xiaosi\songti
-\setlength{\baselineskip}{20pt}
+% 致谢正文：小4号宋体，行间距固定值 20 磅（与全局 20 磅随字号缩放不同，此处显式指定）
+\linespread{1}\fontsize{12bp}{20bp}\selectfont\songti
 
 衷心感谢导师×××教授在论文选题、试验设计、论文撰写等方面的悉心指导和帮助。感谢实验室同学在试验过程中给予的大力支持。感谢家人一直以来的理解和支持。
 

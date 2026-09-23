@@ -1,8 +1,11 @@
 % TeX 环境测试文件
 % 测试编译环境是否满足 HAU 论文模板的基本要求
-% 编译：lualatex test.tex && biber test && lualatex test.tex
+% 编译：latexmk test.tex（自动 lualatex → biber → lualatex，产物落在 test/out/）
 \documentclass[12pt]{article}
-\usepackage[fontset=none]{ctex}
+% fontset=fandol：TeX Live 自带 Fandol 字体（与主模板 portable 模式同源）。
+% 注意不能用 fontset=none——本文件不设任何 CJK 字体时，luatexja 会落到
+% 未嵌入的幽灵 SimSun 上，无 SimSun 的机器上打开即是豆腐块。
+\usepackage[fontset=fandol]{ctex}
 \usepackage{fontspec}
 \usepackage{geometry}
 \usepackage{graphicx}

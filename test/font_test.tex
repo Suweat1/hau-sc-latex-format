@@ -1,146 +1,74 @@
 % 字体测试文件
-% 测试操作系统中是否具备模板所需的全部字体
-% 编译：latexmk font_test.tex
-\documentclass[12pt]{article}
-\usepackage[fontset=none]{ctex}
-\usepackage{fontspec}
-\usepackage{geometry}
-\usepackage{xcolor}
-\geometry{margin=2.5cm}
+% 加载与主模板完全相同的字体逻辑（../src/hau-thesis.sty，portable 模式），
+% 报告模板在本机实际选用的字体（级联短路结果，唯一权威），
+% 并检测送审所需 official 字体是否就绪。
+% 编译：latexmk font_test.tex（test/.latexmkrc 已将 ../src 加入 TEXINPUTS）
+\documentclass[a4paper,fontset=none]{ctexart}
+\usepackage[portable]{hau-thesis}
 
 \newcommand{\ok}{\textcolor{green!60!black}{\textbf{OK}}}
 \newcommand{\fail}{\textcolor{red}{\textbf{MISSING}}}
 
-% ==================== 字体设置（与 hau-thesis.sty 一致） ====================
+% official（送审）模式所需字体的就绪检测——只报告事实，不做选择
+\newcommand{\officialcheck}[1]{%
+  \IfFontExistsTF{#1}{\ok}{\fail}}
 
-% 英文字体
-\IfFontExistsTF{Times New Roman}
-  {\setmainfont{Times New Roman}}
-  {\IfFontExistsTF{Liberation Serif}
-    {\setmainfont{Liberation Serif}}
-    {\setmainfont{DejaVu Serif}}}
-
-% 宋体
-\IfFontExistsTF{FandolSong}
-  {\setCJKmainfont{FandolSong}[BoldFont=FandolSong-Bold]}
-  {\IfFontExistsTF{Songti SC}
-    {\setCJKmainfont{Songti SC}[BoldFont=Songti SC Bold]}
-    {\IfFontExistsTF{STSong}
-      {\setCJKmainfont{STSong}}
-      {\IfFontExistsTF{Noto Serif CJK SC}
-        {\setCJKmainfont{Noto Serif CJK SC}}
-        {\setCJKmainfont{SimSun}}}}}
-
-% 黑体
-\IfFontExistsTF{FandolHei}
-  {\setCJKsansfont{FandolHei}[BoldFont=FandolHei-Bold]}
-  {\IfFontExistsTF{Heiti SC}
-    {\setCJKsansfont{Heiti SC}[BoldFont=Heiti SC Medium]}
-    {\IfFontExistsTF{STHeiti}
-      {\setCJKsansfont{STHeiti}}
-      {\IfFontExistsTF{Noto Sans CJK SC}
-        {\setCJKsansfont{Noto Sans CJK SC}}
-        {\setCJKsansfont{SimHei}}}}}
-
-% 楷体
-\IfFontExistsTF{FandolKai}
-  {\setCJKmonofont{FandolKai}}
-  {\IfFontExistsTF{Kaiti SC}
-    {\setCJKmonofont{Kaiti SC}[BoldFont=Kaiti SC Bold]}
-    {\IfFontExistsTF{STKaiti}
-      {\setCJKmonofont{STKaiti}}
-      {\setCJKmonofont{AR PL UKai CN}}}}
-
-% 定义字体切换命令（仅在字体存在时加载，缺失时退化为 \relax，
-% 以保证缺字环境下诊断报告仍能正常输出，便于用户排查）
-\IfFontExistsTF{FandolSong}
-  {\newCJKfontfamily\songti{FandolSong}[BoldFont=FandolSong-Bold]}
-  {\IfFontExistsTF{Songti SC}
-    {\newCJKfontfamily\songti{Songti SC}[BoldFont=Songti SC Bold]}
-    {\IfFontExistsTF{STSong}
-      {\newCJKfontfamily\songti{STSong}}
-      {\IfFontExistsTF{Noto Serif CJK SC}
-        {\newCJKfontfamily\songti{Noto Serif CJK SC}}
-        {\IfFontExistsTF{SimSun}
-          {\newCJKfontfamily\songti{SimSun}}
-          {\let\songti\relax}}}}}
-
-\IfFontExistsTF{FandolHei}
-  {\newCJKfontfamily\heiti{FandolHei}[BoldFont=FandolHei-Bold]}
-  {\IfFontExistsTF{Heiti SC}
-    {\newCJKfontfamily\heiti{Heiti SC}[BoldFont=Heiti SC Medium]}
-    {\IfFontExistsTF{STHeiti}
-      {\newCJKfontfamily\heiti{STHeiti}}
-      {\IfFontExistsTF{Noto Sans CJK SC}
-        {\newCJKfontfamily\heiti{Noto Sans CJK SC}}
-        {\IfFontExistsTF{SimHei}
-          {\newCJKfontfamily\heiti{SimHei}}
-          {\let\heiti\relax}}}}}
-
-\IfFontExistsTF{FandolKai}
-  {\newCJKfontfamily\kaiti{FandolKai}}
-  {\IfFontExistsTF{Kaiti SC}
-    {\newCJKfontfamily\kaiti{Kaiti SC}[BoldFont=Kaiti SC Bold]}
-    {\IfFontExistsTF{STKaiti}
-      {\newCJKfontfamily\kaiti{STKaiti}}
-      {\IfFontExistsTF{AR PL UKai CN}
-        {\newCJKfontfamily\kaiti{AR PL UKai CN}}
-        {\let\kaiti\relax}}}}
-
-% ==================== 字体可用性检测 ====================
-
-\newcommand{\songstatus}{\fail}
-\newcommand{\heistatus}{\fail}
-\newcommand{\kaistatus}{\fail}
-\newcommand{\tnrstatus}{\fail}
-
-\IfFontExistsTF{FandolSong}{\renewcommand{\songstatus}{FandolSong (\ok)}}{}
-\IfFontExistsTF{Songti SC}{\renewcommand{\songstatus}{Songti SC (\ok)}}{}
-\IfFontExistsTF{STSong}{\renewcommand{\songstatus}{STSong (\ok)}}{}
-\IfFontExistsTF{SimSun}{\renewcommand{\songstatus}{SimSun (\ok)}}{}
-\IfFontExistsTF{Source Han Serif CN}{\renewcommand{\songstatus}{Source Han Serif CN (\ok)}}{}
-\IfFontExistsTF{Noto Serif CJK SC}{\renewcommand{\songstatus}{Noto Serif CJK SC (\ok)}}{}
-
-\IfFontExistsTF{FandolHei}{\renewcommand{\heistatus}{FandolHei (\ok)}}{}
-\IfFontExistsTF{Heiti SC}{\renewcommand{\heistatus}{Heiti SC (\ok)}}{}
-\IfFontExistsTF{STHeiti}{\renewcommand{\heistatus}{STHeiti (\ok)}}{}
-\IfFontExistsTF{SimHei}{\renewcommand{\heistatus}{SimHei (\ok)}}{}
-\IfFontExistsTF{Source Han Sans CN}{\renewcommand{\heistatus}{Source Han Sans CN (\ok)}}{}
-\IfFontExistsTF{Noto Sans CJK SC}{\renewcommand{\heistatus}{Noto Sans CJK SC (\ok)}}{}
-
-\IfFontExistsTF{FandolKai}{\renewcommand{\kaistatus}{FandolKai (\ok)}}{}
-\IfFontExistsTF{STKaiti}{\renewcommand{\kaistatus}{STKaiti (\ok)}}{}
-\IfFontExistsTF{Kaiti SC}{\renewcommand{\kaistatus}{Kaiti SC (\ok)}}{}
-\IfFontExistsTF{KaiTi}{\renewcommand{\kaistatus}{KaiTi (\ok)}}{}
-
-\IfFontExistsTF{Times New Roman}{\renewcommand{\tnrstatus}{Times New Roman (\ok)}}{}
-\IfFontExistsTF{Liberation Serif}{\renewcommand{\tnrstatus}{Liberation Serif (\ok)}}{}
-\IfFontExistsTF{DejaVu Serif}{\renewcommand{\tnrstatus}{DejaVu Serif (\ok)}}{}
+\makeatletter
+% 模板实际选用的字体（hau-thesis.sty 级联短路后的结果）
+\newcommand{\picksong}{\hau@song@picked}
+\newcommand{\pickhei}{\hau@hei@picked}
+\newcommand{\pickkai}{\hau@kai@picked}
+\newcommand{\picklatin}{\hau@latin@picked}
+\makeatother
 
 \begin{document}
 
 \begin{center}
-  {\LARGE\bfseries 字体可用性测试报告}
+  {\zihao{3}\heiti 字体可用性测试报告}
 \end{center}
 
 \vspace{1em}
 
-此文件用于检测本操作系统是否具备 HAU 论文模板所需的全部字体。
+本文件加载与主模板相同的字体逻辑（hau-thesis.sty，portable 模式），
+报告模板在本机实际选用的字体，并检测送审所需的 official 字体是否就绪。
 
-\subsection*{必需字体检测}
+\subsection*{模板实际选用（portable 模式，短路级联结果）}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+  \hline
+  \textbf{用途} & \textbf{模板实际选用} & \textbf{首选（TeX Live 自带）} \\
+  \hline
+  宋体（正文） & \picksong & FandolSong \\
+  \hline
+  黑体（标题） & \pickhei & FandolHei \\
+  \hline
+  楷体（图注、表注） & \pickkai & FandolKai \\
+  \hline
+  西文、数字 & \picklatin & TeX Gyre Termes \\
+  \hline
+\end{tabular}
+\end{center}
+
+若“模板实际选用”与“首选”不同，说明发生了系统字体回退：
+编译日志中会有对应的 PackageWarning（此版本不建议用于送审终稿）。
+
+\subsection*{official（送审）模式字体就绪检测}
+
+official 模式要求以下系统字体全部存在，缺失任何一个将拒绝编译（fail-fast）：
 
 \begin{center}
 \begin{tabular}{|l|l|l|}
   \hline
   \textbf{字体} & \textbf{用途} & \textbf{状态} \\
   \hline
-  宋体（Song） & 正文 & \songstatus \\
+  SimSun（宋体） & 正文 & \officialcheck{SimSun} \\
   \hline
-  黑体（Hei） & 标题 & \heistatus \\
+  SimHei（黑体） & 标题 & \officialcheck{SimHei} \\
   \hline
-  楷体（Kai） & 图注、表注 & \kaistatus \\
+  KaiTi（楷体） & 图注、表注 & \officialcheck{KaiTi} \\
   \hline
-  Times New Roman & 正文数字/英文 & \tnrstatus \\
+  Times New Roman & 数字、字母 & \officialcheck{Times New Roman} \\
   \hline
 \end{tabular}
 \end{center}
@@ -163,10 +91,11 @@
 
 \bigskip
 
-\textbf{Times New Roman：}The quick brown fox jumps over the lazy dog. 0123456789
+{\textbf{西文（\picklatin）：}The quick brown fox jumps over the lazy dog. 0123456789}
 
 \bigskip
 
-若全部显示正常，说明字体环境已就绪，可直接编译主模板。
+若上方“official 就绪检测”全部 OK，可在 main.tex 中改用
+\texttt{\string\usepackage[official]{hau-thesis}} 编译送审终稿。
 
 \end{document}

@@ -1,8 +1,10 @@
 % !TEX program = lualatex
 % 河南农业大学本科毕业论文模板
-% 编译方式：lualatex -> biber -> lualatex -> lualatex
-\documentclass[a4paper,zihao=-4,fontset=none]{ctexart}
-\usepackage{hau-thesis}
+% 编译方式：latexmk main.tex（自动 lualatex → biber → lualatex → lualatex）
+% 字体模式：portable = 日常编译（TeX Live 自带字体，任意平台可用，默认）
+%           official = 送审终稿（SimSun/SimHei/KaiTi/Times New Roman，缺字体即编译失败）
+\documentclass[a4paper,zihao=5,fontset=none]{ctexart}
+\usepackage[portable]{hau-thesis}
 
 % ==================== 参考文献数据库 ====================
 \addbibresource{../ref/references.bib}
@@ -18,17 +20,20 @@
 \newcommand{\advisor}{×××\quad 教授}
 \newcommand{\submitdate}{二〇二二年五月十日}
 
+% PDF 元数据
+\hypersetup{pdftitle={\thesistitle}, pdfauthor={\studentname}}
+
 % ==================== 文档 ====================
 \begin{document}
 
 % ---- 封面 ----
 \input{cover}
 
-% ---- 目录（罗马页码） ----
-\pagenumbering{Roman}
+% ---- 目录（不编页码，官方样张如此） ----
 \input{toc}
 
-% ---- 摘要 ----
+% ---- 摘要（罗马页码从此起算：摘要 I、Abstract II） ----
+\pagenumbering{Roman}
 \input{abstract}
 
 % ---- 正文（阿拉伯页码） ----

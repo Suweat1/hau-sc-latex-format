@@ -1,7 +1,7 @@
 % hau-thesis.sty
 % 河南农业大学本科毕业论文格式宏包
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{hau-thesis}[2026/05/22 河南农业大学本科论文模板]
+\ProvidesPackage{hau-thesis}[2026/09/23 河南农业大学本科论文模板]
 
 % ==================== 基础宏包 ====================
 \RequirePackage{fontspec}
@@ -21,94 +21,179 @@
   right=3cm
 ]{geometry}
 
-% ==================== 英文字体 ====================
-% Times New Roman（带 fallback）
-\IfFontExistsTF{Times New Roman}
-  {\setmainfont{Times New Roman}}
-  {\IfFontExistsTF{Liberation Serif}
-    {\setmainfont{Liberation Serif}}
-    {\setmainfont{DejaVu Serif}}}
+% ==================== 字体模式（official / portable，二选一） ====================
+% official ：SimSun/SimHei/KaiTi/Times New Roman，与学校官方格式一致；
+%            缺任何一个字体立即编译失败（fail-fast），用于送审终稿。
+% portable ：首选 TeX Live 自带字体（Fandol + TeX Gyre Termes），任意平台可编译；
+%            首选不可用时回退系统字体并在日志中留警告（默认模式，日常用）。
+\RequirePackage{kvoptions}
+\SetupKeyvalOptions{family=hau@,prefix=hau@}
+\DeclareBoolOption[false]{official}
+\DeclareBoolOption[false]{portable}
+% 星号形式：不扫描 \documentclass 的全局选项，避免与 ctex 的 fontset=none 纠缠
+\ProcessKeyvalOptions*
+\ifhau@official
+  \ifhau@portable
+    \PackageError{hau-thesis}{选项 official 与 portable 互斥，只能启用其一}
+  \fi
+\fi
+\ifhau@official
+  \def\hau@mode{official}
+\else
+  \def\hau@mode{portable}
+\fi
 
-% ==================== 中文字体（手动配置，不依赖 ctex fontset） ====================
-% 宋体：正文、封面内容、目录、表格内容
-\IfFontExistsTF{FandolSong}
-  {\setCJKmainfont{FandolSong}[BoldFont=FandolSong-Bold,ItalicFont=FandolSong-Regular,BoldItalicFont=FandolSong-Bold]}
-  {\IfFontExistsTF{Songti SC}
-    {\setCJKmainfont{Songti SC}[BoldFont=Songti SC Bold]}
-    {\IfFontExistsTF{STSong}
-      {\setCJKmainfont{STSong}}
-      {\IfFontExistsTF{Noto Serif CJK SC}
-        {\setCJKmainfont{Noto Serif CJK SC}}
-        {\setCJKmainfont{SimSun}}}}}
-
-% 黑体：标题、关键词
-\IfFontExistsTF{FandolHei}
-  {\setCJKsansfont{FandolHei}[BoldFont=FandolHei-Bold]}
-  {\IfFontExistsTF{Heiti SC}
-    {\setCJKsansfont{Heiti SC}[BoldFont=Heiti SC Medium]}
-    {\IfFontExistsTF{STHeiti}
-      {\setCJKsansfont{STHeiti}}
-      {\IfFontExistsTF{Noto Sans CJK SC}
-        {\setCJKsansfont{Noto Sans CJK SC}}
-        {\setCJKsansfont{SimHei}}}}}
-
-% 楷体：图注、表注
-\IfFontExistsTF{FandolKai}
-  {\setCJKmonofont{FandolKai}}
-  {\IfFontExistsTF{Kaiti SC}
-    {\setCJKmonofont{Kaiti SC}[BoldFont=Kaiti SC Bold]}
-    {\IfFontExistsTF{STKaiti}
-      {\setCJKmonofont{STKaiti}}
-      {\setCJKmonofont{AR PL UKai CN}}}}
-
-% 将 \heiti、\songti、\kaiti 等 ctex 命令映射到实际字体
-\newCJKfontfamily\songti{FandolSong}[BoldFont=FandolSong-Bold]
-\newCJKfontfamily\heiti{FandolHei}[BoldFont=FandolHei-Bold]
-\newCJKfontfamily\kaiti{FandolKai}
-
-% Fallback: 如果 Fandol 字体不存在，用系统字体重定义
-\IfFontExistsTF{FandolSong}{}{
-  \IfFontExistsTF{Songti SC}
-    {\renewCJKfontfamily\songti{Songti SC}[BoldFont=Songti SC Bold]}
-    {\renewCJKfontfamily\songti{STSong}}
+% ==================== 中文字体（宋/黑/楷，级联声明只此一份） ====================
+% 每个家族的声明宏同时喂给主字体和 CJK 家族表，
+% \songti/\heiti/\kaiti 通过 \CJKfamily 引用同一份声明，
+% 从结构上消除"主字体链"与"字体命令链"两处逻辑分歧的可能。
+\newcommand{\hau@decl@song}[2]{%
+  \def\hau@song@picked{#1}%
+  \setCJKmainfont{#1}[#2]%
+  \setCJKfamilyfont{hausong}{#1}[#2]%
 }
-\IfFontExistsTF{FandolHei}{}{
-  \IfFontExistsTF{Heiti SC}
-    {\renewCJKfontfamily\heiti{Heiti SC}[BoldFont=Heiti SC Medium]}
-    {\renewCJKfontfamily\heiti{STHeiti}}
+\newcommand{\hau@decl@hei}[2]{%
+  \def\hau@hei@picked{#1}%
+  \setCJKsansfont{#1}[#2]%
+  \setCJKfamilyfont{hauhei}{#1}[#2]%
 }
-\IfFontExistsTF{FandolKai}{}{
-  \IfFontExistsTF{Kaiti SC}
-    {\renewCJKfontfamily\kaiti{Kaiti SC}[BoldFont=Kaiti SC Bold]}
-    {\renewCJKfontfamily\kaiti{STKaiti}}
+\newcommand{\hau@decl@kai}[2]{%
+  \def\hau@kai@picked{#1}%
+  \setCJKfamilyfont{haukai}{#1}[#2]%
+}
+\newcommand{\hau@decl@latin}[1]{%
+  \def\hau@latin@picked{#1}%
+  \setmainfont{#1}%
 }
 
-% ==================== 中文字号命令 ====================
-\newcommand{\xiaochu}{\fontsize{24.5pt}{30pt}\selectfont}
-\newcommand{\yihao}{\fontsize{26pt}{31.2pt}\selectfont}
-\newcommand{\xiaoyi}{\fontsize{24pt}{28.8pt}\selectfont}
-\newcommand{\erhao}{\fontsize{22pt}{26.4pt}\selectfont}
-\newcommand{\xiaoer}{\fontsize{18pt}{21.6pt}\selectfont}
-\newcommand{\sanhao}{\fontsize{16pt}{19.2pt}\selectfont}
-\newcommand{\xiaosan}{\fontsize{15pt}{18pt}\selectfont}
-\newcommand{\sihao}{\fontsize{14pt}{16.8pt}\selectfont}
-\newcommand{\xiaosi}{\fontsize{12pt}{14.4pt}\selectfont}
-\newcommand{\wuhao}{\fontsize{10.5pt}{12.6pt}\selectfont}
-\newcommand{\xiaowu}{\fontsize{9pt}{10.8pt}\selectfont}
+% portable 模式回退：留痕警告（跨机器结果不可复现，不可用于送审）
+\newcommand{\hau@fbwarn}[2]{%
+  \PackageWarningNoLine{hau-thesis}{portable 模式：#1 找不到 TeX Live 自带的候选字体，\MessageBreak
+    已回退到系统字体 "#2"。跨机器编译结果可能不一致，\MessageBreak
+    此版本不建议用于送审终稿（送审请用 official 模式）}}
+% official 模式缺字体：硬失败，绝不静默替换
+\newcommand{\hau@officialfail}[2]{%
+  \PackageError{hau-thesis}{official 模式要求 #2 "#1"，但本机未安装}{official 模式用于送审终稿，\MessageBreak
+    需在装有 Windows 字体（SimSun/SimHei/KaiTi/Times New Roman）的机器上编译；\MessageBreak
+    日常编译请改用 portable 模式}}
+% portable 模式所有候选均缺失：硬失败
+\newcommand{\hau@portablefail}[1]{%
+  \PackageError{hau-thesis}{#1：所有候选字体均不可用}{请安装完整的 TeX Live（含 fandol 字体集），或安装系统 #1}}
+
+% ---- 宋体（正文、封面内容、目录、表格内容）----
+% 说明：SimSun 无真粗体，official 模式沿用 ctex 官方 windows fontset 的惯例 BoldFont=SimHei
+\ifhau@official
+  \IfFontExistsTF{SimSun}
+    {\hau@decl@song{SimSun}{BoldFont=SimHei}}
+    {\hau@officialfail{SimSun}{宋体}}
+\else
+  \IfFontExistsTF{FandolSong}
+    {\hau@decl@song{FandolSong}{BoldFont=FandolSong-Bold}}
+    {\IfFontExistsTF{SimSun}
+      {\hau@fbwarn{宋体}{SimSun}\hau@decl@song{SimSun}{BoldFont=SimSun}}
+      {\IfFontExistsTF{Songti SC}
+        {\hau@fbwarn{宋体}{Songti SC}\hau@decl@song{Songti SC}{BoldFont=Songti SC Bold}}
+        {\IfFontExistsTF{STSong}
+          {\hau@fbwarn{宋体}{STSong}\hau@decl@song{STSong}{BoldFont=STSong}}
+          {\IfFontExistsTF{Noto Serif CJK SC}
+            {\hau@fbwarn{宋体}{Noto Serif CJK SC}\hau@decl@song{Noto Serif CJK SC}{BoldFont=Noto Serif CJK SC Bold}}
+            {\hau@portablefail{宋体}}}}}}
+\fi
+
+% ---- 黑体（各级标题、关键词）----
+\ifhau@official
+  \IfFontExistsTF{SimHei}
+    {\hau@decl@hei{SimHei}{BoldFont=SimHei}}
+    {\hau@officialfail{SimHei}{黑体}}
+\else
+  \IfFontExistsTF{FandolHei}
+    {\hau@decl@hei{FandolHei}{BoldFont=FandolHei-Bold}}
+    {\IfFontExistsTF{SimHei}
+      {\hau@fbwarn{黑体}{SimHei}\hau@decl@hei{SimHei}{BoldFont=SimHei}}
+      {\IfFontExistsTF{Heiti SC}
+        {\hau@fbwarn{黑体}{Heiti SC}\hau@decl@hei{Heiti SC}{BoldFont=Heiti SC Medium}}
+        {\IfFontExistsTF{STHeiti}
+          {\hau@fbwarn{黑体}{STHeiti}\hau@decl@hei{STHeiti}{BoldFont=STHeiti}}
+          {\IfFontExistsTF{Noto Sans CJK SC}
+            {\hau@fbwarn{黑体}{Noto Sans CJK SC}\hau@decl@hei{Noto Sans CJK SC}{BoldFont=Noto Sans CJK SC Bold}}
+            {\hau@portablefail{黑体}}}}}}
+\fi
+
+% ---- 楷体（图注、表注；只作为独立 CJK 家族，不占用 mono 位）----
+\ifhau@official
+  \IfFontExistsTF{KaiTi}
+    {\hau@decl@kai{KaiTi}{BoldFont=KaiTi}}
+    {\hau@officialfail{KaiTi}{楷体}}
+\else
+  \IfFontExistsTF{FandolKai}
+    {\hau@decl@kai{FandolKai}{BoldFont=FandolKai-Regular}}
+    {\IfFontExistsTF{KaiTi}
+      {\hau@fbwarn{楷体}{KaiTi}\hau@decl@kai{KaiTi}{BoldFont=KaiTi}}
+      {\IfFontExistsTF{Kaiti SC}
+        {\hau@fbwarn{楷体}{Kaiti SC}\hau@decl@kai{Kaiti SC}{BoldFont=Kaiti SC Bold}}
+        {\IfFontExistsTF{STKaiti}
+          {\hau@fbwarn{楷体}{STKaiti}\hau@decl@kai{STKaiti}{BoldFont=STKaiti}}
+          {\IfFontExistsTF{AR PL UKai CN}
+            {\hau@fbwarn{楷体}{AR PL UKai CN}\hau@decl@kai{AR PL UKai CN}{BoldFont=AR PL UKai CN}}
+            {\hau@portablefail{楷体}}}}}}
+\fi
+
+% ---- CJK mono（\texttt/代码中的中文字符；仿宋为全角等宽惯例，同 ctex fandol fontset）----
+\newcommand{\hau@decl@mono}[2]{%
+  \def\hau@mono@picked{#1}%
+  \setCJKmonofont{#1}[#2]%
+}
+\ifhau@official
+  \IfFontExistsTF{FangSong}
+    {\hau@decl@mono{FangSong}{BoldFont=FangSong}}
+    {\hau@officialfail{FangSong}{仿宋（CJK mono）}}
+\else
+  \IfFontExistsTF{FandolFang}
+    {\hau@decl@mono{FandolFang}{BoldFont=FandolFang-Regular}}
+    {\IfFontExistsTF{FangSong}
+      {\hau@fbwarn{仿宋（CJK mono）}{FangSong}\hau@decl@mono{FangSong}{BoldFont=FangSong}}
+      {\IfFontExistsTF{STFangsong}
+        {\hau@fbwarn{仿宋（CJK mono）}{STFangsong}\hau@decl@mono{STFangsong}{BoldFont=STFangsong}}
+        {\hau@portablefail{仿宋（CJK mono）}}}}
+\fi
+
+% ---- 西文主字体（正文数字/字母，Times New Roman 及其 metric 兼容替代）----
+\ifhau@official
+  \IfFontExistsTF{Times New Roman}
+    {\hau@decl@latin{Times New Roman}}
+    {\hau@officialfail{Times New Roman}{西文主字体}}
+\else
+  \IfFontExistsTF{TeX Gyre Termes}
+    {\hau@decl@latin{TeX Gyre Termes}}
+    {\IfFontExistsTF{Times New Roman}
+      {\hau@fbwarn{西文主字体}{Times New Roman}\hau@decl@latin{Times New Roman}}
+      {\IfFontExistsTF{Liberation Serif}
+        {\hau@fbwarn{西文主字体}{Liberation Serif}\hau@decl@latin{Liberation Serif}}
+        {\IfFontExistsTF{DejaVu Serif}
+          {\hau@fbwarn{西文主字体}{DejaVu Serif}\hau@decl@latin{DejaVu Serif}}
+          {\hau@portablefail{西文主字体}}}}}
+\fi
+
+% ---- 字体切换命令（引用上面的声明，与主字体永远一致）----
+\newcommand{\songti}{\CJKfamily{hausong}}
+\newcommand{\heiti}{\CJKfamily{hauhei}}
+\newcommand{\kaiti}{\CJKfamily{haukai}}
 
 % ==================== 正文行距 ====================
-% 5号宋体（10.5pt），行间距固定值20磅
-\renewcommand{\normalsize}{\fontsize{10.5pt}{20pt}\selectfont}
-\normalsize
+% 规范：正文 5 号（10.5bp），行间距固定值 20 磅。
+% 主文档以 zihao=5 类选项加载，ctex 名义行距 = 1.2 × 10.5bp = 12.6bp，
+% 12.6bp × 1.5873 = 20bp（Word 的“磅”即 TeX 的 bp），全局生效。
+% 注意：\linespread 系数随字号缩放；“小4号 + 固定20磅”等例外（致谢）
+% 必须局部显式指定：\linespread{1}\fontsize{12bp}{20bp}\selectfont。
+\linespread{1.5873}
 
 % ==================== 标题格式 ====================
-% 一级标题：4号黑体居左
-% 二级标题：小4号黑体居左
-% 三级标题：5号黑体居左
-% 所有标题序号与文字之间空一格
+% 一级：4号黑体；二级：小4号黑体；三级：5号黑体；四级：5号黑体
+% 均居左，序号与文字之间空一格；四级以下用（1）、1）由作者自行书写
+\setcounter{secnumdepth}{4}
 \ctexset{
   section = {
-    format = \sihao\heiti\raggedright,
+    format = \zihao{4}\heiti\raggedright,
     name = {,},
     number = \arabic{section},
     aftername = \hspace{1em},
@@ -116,7 +201,7 @@
     afterskip = 0.5\baselineskip,
   },
   subsection = {
-    format = \xiaosi\heiti\raggedright,
+    format = \zihao{-4}\heiti\raggedright,
     name = {,},
     number = \thesection.\arabic{subsection},
     aftername = \hspace{1em},
@@ -124,9 +209,17 @@
     afterskip = 0.5\baselineskip,
   },
   subsubsection = {
-    format = \wuhao\heiti\raggedright,
+    format = \zihao{5}\heiti\raggedright,
     name = {,},
     number = \thesubsection.\arabic{subsubsection},
+    aftername = \hspace{1em},
+    beforeskip = 0.5\baselineskip,
+    afterskip = 0.5\baselineskip,
+  },
+  paragraph = {
+    format = \zihao{5}\heiti\raggedright,
+    name = {,},
+    number = \thesubsubsection.\arabic{paragraph},
     aftername = \hspace{1em},
     beforeskip = 0.5\baselineskip,
     afterskip = 0.5\baselineskip,
@@ -134,36 +227,32 @@
 }
 
 % ==================== 页码设置 ====================
+% 封面 \thispagestyle{empty}；摘要/正文页码底端居中
 \pagestyle{fancy}
 \fancyhf{}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
 
-% 封面页样式：无页眉页脚
-\fancypagestyle{coverstyle}{
-  \fancyhf{}
-  \renewcommand{\headrulewidth}{0pt}
-  \renewcommand{\footrulewidth}{0pt}
-}
-
 % ==================== 图表格式 ====================
-% 图序/图名、表序/表名：小5号黑体
+% 图序/图名、表序/表名：小5号黑体，居中（图下方、表上方由使用位置决定）
 \RequirePackage{caption}
+\DeclareCaptionFont{xiaowuheiti}{\zihao{-5}\heiti}
 \captionsetup{
-  font = {small},
-  labelfont = {bf},
+  font = xiaowuheiti,
   labelsep = quad,
   justification = centering,
 }
-% 自定义小5号黑体的 caption 字体
-\DeclareCaptionFont{xiaowuheiti}{\xiaowu\heiti}
-\captionsetup{
-  font = xiaowuheiti,
-  labelfont = xiaowuheiti,
-}
 
-% 三线表线宽：顶线和底线 1.5pt，中间线 0.5pt
+% 表注：小5号楷体，排在表下，左起空二字，末尾加标点
+% 用法：\biaozhu{注：……}
+\newcommand{\biaozhu}[1]{\par\noindent\zihao{-5}\kaiti\hspace{2em}#1\par}
+
+% 图注：小5号楷体，排在图片下方、图序图名上方（官方："应排在图的下面（图序上面）"）
+% 用法：\tuzhu{注：……}（放在 \includegraphics 之后、\caption 之前）
+\newcommand{\tuzhu}[1]{\par\centering\zihao{-5}\kaiti #1\par}
+
+% 三线表线宽：顶线和底线 1.5 磅，中间线 0.5 磅
 \setlength{\heavyrulewidth}{1.5pt}
 \setlength{\lightrulewidth}{0.5pt}
 
@@ -179,12 +268,12 @@
 \definecolor{codecomment}{HTML}{808080}  % 注释：灰
 \definecolor{codeplain}{HTML}{1A1A1A}    % 普通文本：深黑
 
-% listings 通用配置
+% listings 通用配置（语言定义直接用 listings 内置的，不再覆盖其关键字表）
 \lstdefinestyle{hau-code}{
   basicstyle      = \small\ttfamily\color{codeplain},
   keywordstyle    = \color{codekeyword}\bfseries,
   stringstyle     = \color{codestring},
-  commentstyle    = \color{codecomment}\itshape,
+  commentstyle    = \color{codecomment}, % 不用 \itshape：CJK 无斜体，会触发字体替换警告
   numbers         = left,
   numberstyle     = \tiny\color{codecomment},
   numbersep       = 8pt,
@@ -194,15 +283,6 @@
   showstringspaces = false,
   aboveskip       = 0pt,
   belowskip       = 0pt,
-}
-
-% 常见语言关键字补全
-\lstdefinelanguage{Python}{
-  morekeywords={def,class,if,elif,else,for,while,return,import,from,as,try,except,finally,with,yield,lambda,and,or,not,is,in,True,False,None,pass,break,continue,raise,global,nonlocal,assert,del,async,await},
-  sensitive=true,
-  morecomment=[l]{\#},
-  morestring=[b]{"},
-  morestring=[b]{'},
 }
 
 % 代码块通用样式
@@ -240,18 +320,31 @@
 % ==================== 参考文献 ====================
 % 第一种方式：方括号上标 [1]，按引用顺序排列
 \RequirePackage[backend=biber,style=numeric,sorting=none,autocite=superscript]{biblatex}
+% GB/T 7714 / 官方样张：期刊名、题名等一律正体（biblatex 默认的 \mkbibemph 斜体强调
+% 在 CJK 上触发字体替换警告，且官方参考文献格式本就无斜体）。
+% 注意：不能直接 \renewcommand{\mkbibemph}，begin document 时会被 biblatex 的
+% IMC 机制重新注册覆盖；须用 \DeclareFieldFormat 逐字段覆盖。
+\DeclareFieldFormat{title}{#1}
+\DeclareFieldFormat{journaltitle}{#1\isdot}
+\DeclareFieldFormat{booktitle}{#1}
+\DeclareFieldFormat{maintitle}{#1}
+\DeclareFieldFormat{issuetitle}{#1}
+\DeclareFieldFormat{citetitle}{#1}
 
-% 参考文献内容格式：5号宋体，数字字母 Times New Roman，行距20磅
-\renewcommand{\bibfont}{\wuhao\songti\setlength{\baselineskip}{20pt}}
+% 参考文献内容：5号宋体，数字字母走西文主字体，行距 20 磅由全局 \linespread 保证
+\renewcommand{\bibfont}{\zihao{5}\songti}
 % 序号格式：[1] 左顶格
-\DeclareFieldFormat{labelnumberwidth}{[#1\hfill]}
+\DeclareFieldFormat{labelnumberwidth}{[#1]}
 \setlength{\biblabelsep}{4pt}
 
 % ==================== 超链接 ====================
 \RequirePackage{hyperref}
+% 送审/打印用：链接颜色全黑，与正文无异
 \hypersetup{
   colorlinks=true,
   linkcolor=black,
-  citecolor=blue,
-  urlcolor=cyan,
+  citecolor=black,
+  urlcolor=black,
 }
+% PDF 元数据在 main.tex 的元数据定义之后设置：
+%   \hypersetup{pdftitle={\thesistitle}, pdfauthor={\studentname}}

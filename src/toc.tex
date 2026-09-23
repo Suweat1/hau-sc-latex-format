@@ -1,22 +1,30 @@
-% 目录页
+% 目录页（官方规范：目录页不编页码）
 \clearpage
+\thispagestyle{empty}
+
+% 官方要求：目录标题上面空一行
+\vspace*{\baselineskip}
 
 % 目录深度：只显示三级
 \setcounter{tocdepth}{3}
 
 % 标题：三号黑体居中，段前0行、段后1.5行
 {
-\sanhao\heiti\centering
+\zihao{3}\heiti\centering
 目\hspace{2em}录
 \par
 }
 
 \vspace{1.5\baselineskip}
 
-% 目录内容：小四号宋体，1.5倍行距
+% 目录内容：小四号宋体，1.5倍行距（Word 1.5 倍的通行近似，可微调）
 {
-\xiaosi\songti
-\renewcommand{\normalsize}{\fontsize{12pt}{18pt}\selectfont}\normalsize
+\zihao{-4}\songti
+\linespread{1.5}\selectfont
 \renewcommand{\contentsname}{}
 \tableofcontents
 }
+
+% 主动送出目录页：确保它在 \pagenumbering{Roman} 生效前排完，
+% 不占用罗马页码（摘要从 I 起算）
+\clearpage

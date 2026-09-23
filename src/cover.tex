@@ -14,35 +14,38 @@
 \vspace{0.3cm}
 
 % 论文类型
-{\yihao\songti\bfseries\centering 本科生毕业论文（设计）\par}
+{\zihao{1}\songti\bfseries\centering 本科生毕业论文（设计）\par}
 
-\vspace{1.5cm}
+% 弹性间距：三处 \vfill 均摊剩余空间，保证封面恰好占一页（不会因题目换行/信息增减溢出）
+\vfill
 
 % 中文题目
-{\xiaoer\heiti\bfseries\centering \thesistitle \par}
+{\zihao{-2}\heiti\bfseries\centering \thesistitle \par}
 
 \vspace{0.5cm}
 
 % 英文题目
-{\xiaoer\bfseries\centering \thesistitleEN \par}
+{\zihao{-2}\bfseries\centering \thesistitleEN \par}
 
-\vspace{2cm}
+\vfill
 
 % 信息栏
 {
-\xiaosan\songti\centering
+\zihao{-3}\songti\centering
 \renewcommand{\arraystretch}{1.8}
+% 官方要求：填写内容下有黑色横线，且横线要对齐（等宽）
+\newcommand{\coverline}[1]{\underline{\makebox[16em][c]{#1}}}
 \begin{tabular}{r@{\hspace{0.5em}：\hspace{0.5em}}l}
-  学\hfill 院 & \department \\
-  学生姓名     & \studentname \\
-  学\hfill 号 & \stuid \\
-  专\hfill 业 & \major \\
-  指导教师     & \advisor \\
+  学\hfill 院 & \coverline{\department} \\
+  学生姓名     & \coverline{\studentname} \\
+  学\hfill 号 & \coverline{\stuid} \\
+  专\hfill 业 & \coverline{\major} \\
+  指导教师     & \coverline{\advisor} \\
 \end{tabular}
 \par
 }
 
-\vspace{1.5cm}
+\vfill
 
 % 撰写日期
-{\xiaosan\songti\centering 撰写日期：\submitdate \par}
+{\zihao{-3}\songti\centering 撰写日期：\submitdate \par}
