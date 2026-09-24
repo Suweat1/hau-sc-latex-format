@@ -157,6 +157,32 @@
         {\hau@portablefail{仿宋（CJK mono）}}}}
 \fi
 
+% ---- 西文等宽（代码块、\texttt；学校规范未规定代码字体，选主流编程等宽字体）----
+\newcommand{\hau@decl@lmono}[1]{%
+  \def\hau@lmono@picked{#1}%
+  % 关闭 luaotfload 的 TeX 替换特性（tlig/trep）：fontspec 的 Ligatures=TeX
+  % 对 mono 默认也生效，会把代码里的 ' ` 排成弯引号、-- 排成 en-dash。
+  % （upquote 宏包只支持 OT1 编码，对 LuaLaTeX + fontspec 无效，故在字体层解决）
+  \setmonofont{#1}[RawFeature={-trep,-tlig}]%
+}
+\ifhau@official
+  \IfFontExistsTF{Consolas}
+    {\hau@decl@lmono{Consolas}}
+    {\hau@officialfail{Consolas}{代码块等宽字体}}
+\else
+  \IfFontExistsTF{Inconsolatazi4}
+    {\hau@decl@lmono{Inconsolatazi4}}
+    {\IfFontExistsTF{FiraMono}
+      {\hau@decl@lmono{FiraMono}}
+      {\IfFontExistsTF{Menlo}
+        {\hau@fbwarn{代码块等宽字体}{Menlo}\hau@decl@lmono{Menlo}}
+        {\IfFontExistsTF{Consolas}
+          {\hau@fbwarn{代码块等宽字体}{Consolas}\hau@decl@lmono{Consolas}}
+          % 兜底到 LM Mono 而非硬失败：代码块是试验性功能，规范未涉及代码字体，
+          % 不值得让整篇论文拒绝编译（故与宋/黑/楷的 portablefail 策略不同，但同样留痕）
+          {\hau@fbwarn{代码块等宽字体}{Latin Modern Mono}\hau@decl@lmono{Latin Modern Mono}}}}}
+\fi
+
 % ---- 西文主字体（正文数字/字母，Times New Roman 及其 metric 兼容替代）----
 \ifhau@official
   \IfFontExistsTF{Times New Roman}
@@ -235,7 +261,8 @@
 \renewcommand{\footrulewidth}{0pt}
 
 % ==================== 图表格式 ====================
-% 图序/图名、表序/表名：小5号黑体，居中（图下方、表上方由使用位置决定）
+% 图序/图名、表序/表名：小5号黑体，居中，序号与名称之间空一个字
+% （图下方、表上方由使用位置决定）
 \RequirePackage{caption}
 \DeclareCaptionFont{xiaowuheiti}{\zihao{-5}\heiti}
 \captionsetup{
@@ -243,18 +270,38 @@
   labelsep = quad,
   justification = centering,
 }
+% 官方要求：全文只有一个图（或表）时不加图（表）序号——
+% 用 \caption*{图名/表名} 生成无序号形式（caption 宏包自带，无需额外配置）。
+%
+% 官方要求：图与图序图名、表与表序表名为一个整体，不得拆开排为两页；
+% 当页空白不够时，将后面文字提前、图或表移至次页最前。
+% LaTeX 浮动机制天然满足：figure/table 环境默认 [htbp]，当页放不下时
+% 整体移到次页顶部、正文继续下排，与官方描述一致，无需额外配置。
 
 % 表注：小5号楷体，排在表下，左起空二字，末尾加标点
 % 用法：\biaozhu{注：……}
-\newcommand{\biaozhu}[1]{\par\noindent\zihao{-5}\kaiti\hspace{2em}#1\par}
+% 注意：\zihao/\kaiti 必须包在 group 里，否则当 \biaozhu 用于环境之外时，
+% 楷体+小5号会泄漏到后续正文（字体状态是按作用域传播的）。
+\newcommand{\biaozhu}[1]{\begingroup\par\noindent\zihao{-5}\kaiti\hspace{2em}#1\par\endgroup}
 
 % 图注：小5号楷体，排在图片下方、图序图名上方（官方："应排在图的下面（图序上面）"）
 % 用法：\tuzhu{注：……}（放在 \includegraphics 之后、\caption 之前）
-\newcommand{\tuzhu}[1]{\par\centering\zihao{-5}\kaiti #1\par}
+% 同 \biaozhu：group 包裹，防止楷体状态泄漏到环境外正文。
+\newcommand{\tuzhu}[1]{\begingroup\par\centering\zihao{-5}\kaiti #1\par\endgroup}
 
 % 三线表线宽：顶线和底线 1.5 磅，中间线 0.5 磅
 \setlength{\heavyrulewidth}{1.5pt}
 \setlength{\lightrulewidth}{0.5pt}
+
+% ==================== 公式 ====================
+% 官方要求：公式应另起一行居中，编号加括号放在公式右侧行末，按顺序编号；
+% 公式与编号之间不加虚线。amsmath 的 equation 环境天然满足（居中 + 右侧括号编号）。
+% 较长公式在"＝"前或"＋、－、×、÷"运算符号处转行，等号/运算符位于转行后的行首：
+%   \begin{multline}
+%     A = B + C \\      % 在运算符后断行，"+" 落到下一行行首
+%     + D + E
+%   \end{multline}
+% 行内小公式用 \( ... \)，不要用 $$（会改变段间距）。
 
 % ==================== 代码块（试验性） ====================
 \RequirePackage{tcolorbox}
@@ -270,7 +317,10 @@
 
 % listings 通用配置（语言定义直接用 listings 内置的，不再覆盖其关键字表）
 \lstdefinestyle{hau-code}{
-  basicstyle      = \small\ttfamily\color{codeplain},
+  % 行距：正文全局 \linespread{1.5873}（5号固定20磅）对代码过松（9pt 字 → 17.1pt ≈ 1.9 倍字号），
+  % 代码编辑器直觉约 1.4 倍字号，故局部收紧为 1.2×9bp×1.15 ≈ 12.4pt。
+  % \linespread 只在 listings 的组内生效，不影响正文；末尾 \selectfont 使其立即生效
+  basicstyle      = \small\ttfamily\color{codeplain}\linespread{1.15}\selectfont,
   keywordstyle    = \color{codekeyword}\bfseries,
   stringstyle     = \color{codestring},
   commentstyle    = \color{codecomment}, % 不用 \itshape：CJK 无斜体，会触发字体替换警告
@@ -320,6 +370,12 @@
 % ==================== 参考文献 ====================
 % 第一种方式：方括号上标 [1]，按引用顺序排列
 \RequirePackage[backend=biber,style=numeric,sorting=none,autocite=superscript]{biblatex}
+% 第二种方式（著者-出版年制）切换方法：改为
+%   style=authoryear, autocite=inline, sorting 自定义
+% 排序规则：先英文文献（按首字母字母序），再中文文献（按第一作者姓氏拼音序）。
+% biblatex 无现成的"按语言分组 + 拼音"排序方案，需给 .bib 中的中文条目
+% 写 sortkey={作者拼音}{年份}，再用 \DeclareSortingScheme 自定义；
+% 同一作者同年多篇文献，出版年后用小写 a、b、c 区分（biblatex 自动处理）。
 % GB/T 7714 / 官方样张：期刊名、题名等一律正体（biblatex 默认的 \mkbibemph 斜体强调
 % 在 CJK 上触发字体替换警告，且官方参考文献格式本就无斜体）。
 % 注意：不能直接 \renewcommand{\mkbibemph}，begin document 时会被 biblatex 的
@@ -330,6 +386,22 @@
 \DeclareFieldFormat{maintitle}{#1}
 \DeclareFieldFormat{issuetitle}{#1}
 \DeclareFieldFormat{citetitle}{#1}
+
+% 上标方括号 [1]：numeric.cbx 的 \supercite 定义只包 \mkbibsuperscript、不带头尾括号
+% （括号只加在 \cite/\parencite 上），直接用 \autocite 会渲染成光秃秃的上标数字。
+% 重新声明为"上标 + 方括号"；多引用连排分隔符 \supercitedelim 默认即 \addcomma（[1,2]），无需改
+\newrobustcmd{\mkbibsuperscriptbrackets}[1]{\mkbibsuperscript{\mkbibbrackets{#1}}}
+\DeclareCiteCommand{\supercite}[\mkbibsuperscriptbrackets]
+  {\iffieldundef{prenote}
+     {}
+     {\BibliographyWarning{Ignoring prenote argument}}%
+   \iffieldundef{postnote}
+     {}
+     {\BibliographyWarning{Ignoring postnote argument}}}
+  {\usebibmacro{citeindex}%
+   \usebibmacro{cite}}
+  {\supercitedelim}
+  {}
 
 % 参考文献内容：5号宋体，数字字母走西文主字体，行距 20 磅由全局 \linespread 保证
 \renewcommand{\bibfont}{\zihao{5}\songti}

@@ -19,6 +19,7 @@
 \newcommand{\pickhei}{\hau@hei@picked}
 \newcommand{\pickkai}{\hau@kai@picked}
 \newcommand{\picklatin}{\hau@latin@picked}
+\newcommand{\picklmono}{\hau@lmono@picked}
 \makeatother
 
 \begin{document}
@@ -47,6 +48,8 @@
   \hline
   西文、数字 & \picklatin & TeX Gyre Termes \\
   \hline
+  代码块（西文等宽） & \picklmono & Inconsolatazi4 \\
+  \hline
 \end{tabular}
 \end{center}
 
@@ -70,6 +73,8 @@ official 模式要求以下系统字体全部存在，缺失任何一个将拒�
   \hline
   Times New Roman & 数字、字母 & \officialcheck{Times New Roman} \\
   \hline
+  Consolas & 代码块等宽 & \officialcheck{Consolas} \\
+  \hline
 \end{tabular}
 \end{center}
 
@@ -92,6 +97,10 @@ official 模式要求以下系统字体全部存在，缺失任何一个将拒�
 \bigskip
 
 {\textbf{西文（\picklatin）：}The quick brown fox jumps over the lazy dog. 0123456789}
+
+\bigskip
+
+{\ttfamily\textbf{等宽（\picklmono）：}print("don't") 0O1lI \textbackslash n \# `ls` 引号应为直引号}
 
 \bigskip
 
