@@ -15,7 +15,7 @@
 
 - **模块化结构**：封面、目录、摘要、正文各章、参考文献、致谢独立为单独 .tex 文件，改元数据只需编辑 `main.tex`
 - **格式规范**：严格按学校要求配置字体、字号、行距、页边距、页码（正文 5 号宋体、固定 20 磅行距、三线表、方括号上标引用等）
-- **双字体模式**：`portable`（默认，TeX Live 自带字体，任意平台结果可复现）/ `official`（Windows 系统字体，送审终稿，缺字体即编译失败）
+- **双字体模式**：`portable`（默认，TeX Live 字体优先，回退系统字体留警告）/ `official`（送审终稿，只接受真宋/黑/楷体与 Times New Roman/TeX Gyre Termes，候选全缺才失败——纯 TeX Live 环境即可满足，无需 Windows 字体）
 - **参考文献**：biblatex + biber，方括号上标引用 `[1]`，按出现顺序编号
 - **图表格式**：小 5 号黑体图名/表名、楷体图注/表注宏（`\tuzhu` / `\biaozhu`）、booktabs 三线表
 - **代码块**（试验性）：tcolorbox + listings，语法高亮、底部阴影、外部文件读取，等宽编程字体 + 直引号 + 紧凑行距
@@ -25,19 +25,19 @@
 ### 环境要求
 
 - **TeX Live 2024+**（含 LuaLaTeX、biber、latexmk；编译链 `lualatex → biber → lualatex → lualatex` 由 latexmk 自动完成）
-- **字体**：
-  - `portable` 模式（默认）：TeX Live 自带字体即可（Fandol、TeX Gyre、Inconsolata），无需额外安装
-  - `official` 模式：需要 Windows 系统字体（SimSun / SimHei / KaiTi / Times New Roman / Consolas）
+- **字体**：两种模式均可只用 TeX Live 自带字体（Fandol、TeX Gyre、Inconsolata），无需额外安装
 
 ### 字体模式
 
-| 模式 | 用途 | 字体来源 | 缺字体行为 |
+官方规范只规定宋体/黑体/楷体三类通用字形家族（从未点名任何微软专有字体），唯一点名的西文字体是 Times New Roman（TeX Live 以 metric 兼容的 TeX Gyre Termes 提供之）。两模式均以 TeX Live（跨平台）为默认环境：
+
+| 模式 | 用途 | 字体边界 | 缺字体行为 |
 |------|------|----------|-----------|
-| `portable`（默认） | 日常编写、跨平台编译 | TeX Live 自带（Fandol / TeX Gyre / Inconsolata），缺失时回退系统字体并留警告 | 末级候选全缺才失败 |
-| `official` | 送审终稿 | Windows 系统字体（SimSun / SimHei / KaiTi / Times New Roman / Consolas） | 立即编译失败（fail-fast） |
+| `portable`（默认） | 日常编写 | TeX Live 自带（Fandol / TeX Gyre / Inconsolata）优先，末级放宽到 Noto 等风格近似替代 | 所有回退留 `PackageWarning`；候选全缺才失败 |
+| `official` | 送审终稿 | 只接受真宋体/真黑体/真楷体（Fandol 优先，SimSun / Songti SC 等系统宋体同属合规）+ TeX Gyre Termes 或真 TNR | Fandol→系统字体回退留 `PackageInfo`（仍合规，仅字形有细微差异）；某家族候选全缺即失败（fail-fast） |
 
 - 切换方式：编辑 `src/main.tex` 的 `\usepackage[portable]{hau-thesis}` → `\usepackage[official]{hau-thesis}`
-- 编译前先跑 `test/font_test.tex`：它会报告 portable 模式实际选用的字体，并逐项检测 official 字体是否就绪
+- 编译前先跑 `test/font_test.tex`：报告 portable 模式实际选用的字体，并逐族检测 official 候选是否就绪（每族任一 OK 即可送审）
 
 ### 环境测试（建议首次使用前运行）
 
@@ -128,7 +128,7 @@ print("Hello")
 \inputcode{python}{../code/example.py}
 ```
 
-- 等宽编程字体自动级联：portable 模式 Inconsolata → Fira Mono → Menlo → Consolas；official 模式 Consolas
+- 等宽编程字体自动级联（规范未规定代码字体，两种模式共用）：Inconsolata → Fira Mono → Menlo → Consolas → Latin Modern Mono
 - 代码内的 `'` `` ` `` `--` 保持直引号 / 双连字符（适合编程阅读），行距已收紧为编辑器直觉
 
 ## 项目结构

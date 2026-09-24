@@ -1,8 +1,8 @@
 % !TEX program = lualatex
 % 河南农业大学本科毕业论文模板
 % 编译方式：latexmk main.tex（自动 lualatex → biber → lualatex → lualatex）
-% 字体模式：portable = 日常编译（TeX Live 自带字体，任意平台可用，默认）
-%           official = 送审终稿（SimSun/SimHei/KaiTi/Times New Roman，缺字体即编译失败）
+% 字体模式：portable = 日常编译（默认，TeX Live 字体优先，回退系统字体留 PackageWarning）
+%           official = 送审终稿（只接受真宋/黑/楷体与 Termes/TNR，候选全缺才编译失败）
 \documentclass[a4paper,zihao=5,fontset=none]{ctexart}
 \usepackage[portable]{hau-thesis}
 

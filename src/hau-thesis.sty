@@ -22,10 +22,18 @@
 ]{geometry}
 
 % ==================== 字体模式（official / portable，二选一） ====================
-% official ：SimSun/SimHei/KaiTi/Times New Roman，与学校官方格式一致；
-%            缺任何一个字体立即编译失败（fail-fast），用于送审终稿。
-% portable ：首选 TeX Live 自带字体（Fandol + TeX Gyre Termes），任意平台可编译；
-%            首选不可用时回退系统字体并在日志中留警告（默认模式，日常用）。
+% 两模式均以 TeX Live（跨平台）为默认环境。官方规范只规定三类通用字形家族
+% （宋体/黑体/楷体），从未点名任何微软专有字体；唯一被点名的西文字体是
+% Times New Roman——TeX Live 因版权不携带真身，以 metric 兼容的
+% TeX Gyre Termes 提供之（字形几乎一致）。
+% official ：送审终稿。只接受真宋体/真黑体/真楷体（TeX Live 的 Fandol 优先，
+%            系统 SimSun/Songti SC 等同属合规），西文用 Termes 或真 TNR；
+%            Noto Serif/Sans CJK 等风格近似替代不接受；
+%            Fandol→系统字体的回退仍属合规，降为 PackageInfo 留痕
+%            （跨机器字形有细微差异，送审可查日志核对）；
+%            某一家族所有候选均缺失时立即编译失败（fail-fast）。
+% portable ：日常默认。候选链在 official 基础上放宽末级（允许 Noto 等
+%            风格近似替代），所有回退以 PackageWarning 留痕。
 \RequirePackage{kvoptions}
 \SetupKeyvalOptions{family=hau@,prefix=hau@}
 \DeclareBoolOption[false]{official}
@@ -66,96 +74,91 @@
   \setmainfont{#1}%
 }
 
-% portable 模式回退：留痕警告（跨机器结果不可复现，不可用于送审）
-\newcommand{\hau@fbwarn}[2]{%
-  \PackageWarningNoLine{hau-thesis}{portable 模式：#1 找不到 TeX Live 自带的候选字体，\MessageBreak
-    已回退到系统字体 "#2"。跨机器编译结果可能不一致，\MessageBreak
-    此版本不建议用于送审终稿（送审请用 official 模式）}}
-% official 模式缺字体：硬失败，绝不静默替换
-\newcommand{\hau@officialfail}[2]{%
-  \PackageError{hau-thesis}{official 模式要求 #2 "#1"，但本机未安装}{official 模式用于送审终稿，\MessageBreak
-    需在装有 Windows 字体（SimSun/SimHei/KaiTi/Times New Roman）的机器上编译；\MessageBreak
-    日常编译请改用 portable 模式}}
-% portable 模式所有候选均缺失：硬失败
-\newcommand{\hau@portablefail}[1]{%
-  \PackageError{hau-thesis}{#1：所有候选字体均不可用}{请安装完整的 TeX Live（含 fandol 字体集），或安装系统 #1}}
+% 回退留痕，按模式分级：
+%   official —— 回退目标仍属真宋/黑/楷，格式合规，降为 PackageInfo
+%               （跨机器字形有细微差异，送审可查日志核对实际选用的字体）；
+%   portable —— 回退后跨机器结果不可复现，保持 PackageWarning。
+\newcommand{\hau@fblog}[2]{%
+  \ifhau@official
+    \PackageInfo{hau-thesis}{official 模式：#1 的 TeX Live 首选字体不可用，
+      已选用系统字体 "#2"（同为真#1，格式合规）}%
+  \else
+    \PackageWarningNoLine{hau-thesis}{portable 模式：#1 找不到 TeX Live 自带的候选字体，\MessageBreak
+      已回退到系统字体 "#2"。跨机器编译结果可能不一致，\MessageBreak
+      此版本不建议用于送审终稿（送审请用 official 模式）}%
+  \fi}
+% 某一家族所有候选均缺失：硬失败，绝不静默替换
+\newcommand{\hau@fontfail}[1]{%
+  \PackageError{hau-thesis}{\hau@mode 模式：#1 的所有候选字体均不可用}{请安装完整的 TeX Live（含 fandol、tex-gyre 字体集），\MessageBreak
+    或安装系统的#1字体}}
 
 % ---- 宋体（正文、封面内容、目录、表格内容）----
-% 说明：SimSun 无真粗体，official 模式沿用 ctex 官方 windows fontset 的惯例 BoldFont=SimHei
-\ifhau@official
-  \IfFontExistsTF{SimSun}
-    {\hau@decl@song{SimSun}{BoldFont=SimHei}}
-    {\hau@officialfail{SimSun}{宋体}}
-\else
-  \IfFontExistsTF{FandolSong}
-    {\hau@decl@song{FandolSong}{BoldFont=FandolSong-Bold}}
-    {\IfFontExistsTF{SimSun}
-      {\hau@fbwarn{宋体}{SimSun}\hau@decl@song{SimSun}{BoldFont=SimSun}}
-      {\IfFontExistsTF{Songti SC}
-        {\hau@fbwarn{宋体}{Songti SC}\hau@decl@song{Songti SC}{BoldFont=Songti SC Bold}}
-        {\IfFontExistsTF{STSong}
-          {\hau@fbwarn{宋体}{STSong}\hau@decl@song{STSong}{BoldFont=STSong}}
-          {\IfFontExistsTF{Noto Serif CJK SC}
-            {\hau@fbwarn{宋体}{Noto Serif CJK SC}\hau@decl@song{Noto Serif CJK SC}{BoldFont=Noto Serif CJK SC Bold}}
-            {\hau@portablefail{宋体}}}}}}
-\fi
+% official/portable 共用前四级（全为真宋体），仅末级不同；
+% 说明：SimSun 无真粗体，沿用 ctex 官方 windows fontset 的惯例 BoldFont=SimHei
+\IfFontExistsTF{FandolSong}
+  {\hau@decl@song{FandolSong}{BoldFont=FandolSong-Bold}}
+  {\IfFontExistsTF{SimSun}
+    {\hau@fblog{宋体}{SimSun}\hau@decl@song{SimSun}{BoldFont=SimHei}}
+    {\IfFontExistsTF{Songti SC}
+      {\hau@fblog{宋体}{Songti SC}\hau@decl@song{Songti SC}{BoldFont=Songti SC Bold}}
+      {\IfFontExistsTF{STSong}
+        {\hau@fblog{宋体}{STSong}\hau@decl@song{STSong}{BoldFont=STSong}}
+        {\ifhau@official
+           \hau@fontfail{宋体}%
+         \else
+           \IfFontExistsTF{Noto Serif CJK SC}
+             {\hau@fblog{宋体}{Noto Serif CJK SC}\hau@decl@song{Noto Serif CJK SC}{BoldFont=Noto Serif CJK SC Bold}}
+             {\hau@fontfail{宋体}}%
+         \fi}}}}
 
 % ---- 黑体（各级标题、关键词）----
-\ifhau@official
-  \IfFontExistsTF{SimHei}
-    {\hau@decl@hei{SimHei}{BoldFont=SimHei}}
-    {\hau@officialfail{SimHei}{黑体}}
-\else
-  \IfFontExistsTF{FandolHei}
-    {\hau@decl@hei{FandolHei}{BoldFont=FandolHei-Bold}}
-    {\IfFontExistsTF{SimHei}
-      {\hau@fbwarn{黑体}{SimHei}\hau@decl@hei{SimHei}{BoldFont=SimHei}}
-      {\IfFontExistsTF{Heiti SC}
-        {\hau@fbwarn{黑体}{Heiti SC}\hau@decl@hei{Heiti SC}{BoldFont=Heiti SC Medium}}
-        {\IfFontExistsTF{STHeiti}
-          {\hau@fbwarn{黑体}{STHeiti}\hau@decl@hei{STHeiti}{BoldFont=STHeiti}}
-          {\IfFontExistsTF{Noto Sans CJK SC}
-            {\hau@fbwarn{黑体}{Noto Sans CJK SC}\hau@decl@hei{Noto Sans CJK SC}{BoldFont=Noto Sans CJK SC Bold}}
-            {\hau@portablefail{黑体}}}}}}
-\fi
+% official/portable 共用前四级（全为真黑体），仅末级不同
+\IfFontExistsTF{FandolHei}
+  {\hau@decl@hei{FandolHei}{BoldFont=FandolHei-Bold}}
+  {\IfFontExistsTF{SimHei}
+    {\hau@fblog{黑体}{SimHei}\hau@decl@hei{SimHei}{BoldFont=SimHei}}
+    {\IfFontExistsTF{Heiti SC}
+      {\hau@fblog{黑体}{Heiti SC}\hau@decl@hei{Heiti SC}{BoldFont=Heiti SC Medium}}
+      {\IfFontExistsTF{STHeiti}
+        {\hau@fblog{黑体}{STHeiti}\hau@decl@hei{STHeiti}{BoldFont=STHeiti}}
+        {\ifhau@official
+           \hau@fontfail{黑体}%
+         \else
+           \IfFontExistsTF{Noto Sans CJK SC}
+             {\hau@fblog{黑体}{Noto Sans CJK SC}\hau@decl@hei{Noto Sans CJK SC}{BoldFont=Noto Sans CJK SC Bold}}
+             {\hau@fontfail{黑体}}%
+         \fi}}}}
 
 % ---- 楷体（图注、表注；只作为独立 CJK 家族，不占用 mono 位）----
-\ifhau@official
-  \IfFontExistsTF{KaiTi}
-    {\hau@decl@kai{KaiTi}{BoldFont=KaiTi}}
-    {\hau@officialfail{KaiTi}{楷体}}
-\else
-  \IfFontExistsTF{FandolKai}
-    {\hau@decl@kai{FandolKai}{BoldFont=FandolKai-Regular}}
-    {\IfFontExistsTF{KaiTi}
-      {\hau@fbwarn{楷体}{KaiTi}\hau@decl@kai{KaiTi}{BoldFont=KaiTi}}
-      {\IfFontExistsTF{Kaiti SC}
-        {\hau@fbwarn{楷体}{Kaiti SC}\hau@decl@kai{Kaiti SC}{BoldFont=Kaiti SC Bold}}
-        {\IfFontExistsTF{STKaiti}
-          {\hau@fbwarn{楷体}{STKaiti}\hau@decl@kai{STKaiti}{BoldFont=STKaiti}}
+% 候选全为真楷体，两种模式共用整条级联；AR PL KaitiM GB 在 TeX Live
+% 的 arphic-ttf 包内（AR PL UKai CN 则只在 Linux 发行版，列其后兜底）
+\IfFontExistsTF{FandolKai}
+  {\hau@decl@kai{FandolKai}{BoldFont=FandolKai-Regular}}
+  {\IfFontExistsTF{KaiTi}
+    {\hau@fblog{楷体}{KaiTi}\hau@decl@kai{KaiTi}{BoldFont=KaiTi}}
+    {\IfFontExistsTF{Kaiti SC}
+      {\hau@fblog{楷体}{Kaiti SC}\hau@decl@kai{Kaiti SC}{BoldFont=Kaiti SC Bold}}
+      {\IfFontExistsTF{STKaiti}
+        {\hau@fblog{楷体}{STKaiti}\hau@decl@kai{STKaiti}{BoldFont=STKaiti}}
+        {\IfFontExistsTF{AR PL KaitiM GB}
+          {\hau@fblog{楷体}{AR PL KaitiM GB}\hau@decl@kai{AR PL KaitiM GB}{BoldFont=AR PL KaitiM GB}}
           {\IfFontExistsTF{AR PL UKai CN}
-            {\hau@fbwarn{楷体}{AR PL UKai CN}\hau@decl@kai{AR PL UKai CN}{BoldFont=AR PL UKai CN}}
-            {\hau@portablefail{楷体}}}}}}
-\fi
+            {\hau@fblog{楷体}{AR PL UKai CN}\hau@decl@kai{AR PL UKai CN}{BoldFont=AR PL UKai CN}}
+            {\hau@fontfail{楷体}}}}}}}
 
 % ---- CJK mono（\texttt/代码中的中文字符；仿宋为全角等宽惯例，同 ctex fandol fontset）----
 \newcommand{\hau@decl@mono}[2]{%
   \def\hau@mono@picked{#1}%
   \setCJKmonofont{#1}[#2]%
 }
-\ifhau@official
-  \IfFontExistsTF{FangSong}
-    {\hau@decl@mono{FangSong}{BoldFont=FangSong}}
-    {\hau@officialfail{FangSong}{仿宋（CJK mono）}}
-\else
-  \IfFontExistsTF{FandolFang}
-    {\hau@decl@mono{FandolFang}{BoldFont=FandolFang-Regular}}
-    {\IfFontExistsTF{FangSong}
-      {\hau@fbwarn{仿宋（CJK mono）}{FangSong}\hau@decl@mono{FangSong}{BoldFont=FangSong}}
-      {\IfFontExistsTF{STFangsong}
-        {\hau@fbwarn{仿宋（CJK mono）}{STFangsong}\hau@decl@mono{STFangsong}{BoldFont=STFangsong}}
-        {\hau@portablefail{仿宋（CJK mono）}}}}
-\fi
+% 官方规范未涉及此位，两种模式共用此级联
+\IfFontExistsTF{FandolFang}
+  {\hau@decl@mono{FandolFang}{BoldFont=FandolFang-Regular}}
+  {\IfFontExistsTF{FangSong}
+    {\hau@fblog{仿宋}{FangSong}\hau@decl@mono{FangSong}{BoldFont=FangSong}}
+    {\IfFontExistsTF{STFangsong}
+      {\hau@fblog{仿宋}{STFangsong}\hau@decl@mono{STFangsong}{BoldFont=STFangsong}}
+      {\hau@fontfail{仿宋（CJK mono）}}}}
 
 % ---- 西文等宽（代码块、\texttt；学校规范未规定代码字体，选主流编程等宽字体）----
 \newcommand{\hau@decl@lmono}[1]{%
@@ -165,45 +168,46 @@
   % （upquote 宏包只支持 OT1 编码，对 LuaLaTeX + fontspec 无效，故在字体层解决）
   \setmonofont{#1}[RawFeature={-trep,-tlig}]%
 }
-\ifhau@official
-  \IfFontExistsTF{Consolas}
-    {\hau@decl@lmono{Consolas}}
-    {\hau@officialfail{Consolas}{代码块等宽字体}}
-\else
-  \IfFontExistsTF{Inconsolatazi4}
-    {\hau@decl@lmono{Inconsolatazi4}}
-    {\IfFontExistsTF{FiraMono}
-      {\hau@decl@lmono{FiraMono}}
-      {\IfFontExistsTF{Menlo}
-        {\hau@fbwarn{代码块等宽字体}{Menlo}\hau@decl@lmono{Menlo}}
-        {\IfFontExistsTF{Consolas}
-          {\hau@fbwarn{代码块等宽字体}{Consolas}\hau@decl@lmono{Consolas}}
-          % 兜底到 LM Mono 而非硬失败：代码块是试验性功能，规范未涉及代码字体，
-          % 不值得让整篇论文拒绝编译（故与宋/黑/楷的 portablefail 策略不同，但同样留痕）
-          {\hau@fbwarn{代码块等宽字体}{Latin Modern Mono}\hau@decl@lmono{Latin Modern Mono}}}}}
-\fi
+% 官方规范未规定代码字体，两种模式共用此级联
+\IfFontExistsTF{Inconsolatazi4}
+  {\hau@decl@lmono{Inconsolatazi4}}
+  {\IfFontExistsTF{FiraMono}
+    {\hau@decl@lmono{FiraMono}}
+    {\IfFontExistsTF{Menlo}
+      {\hau@fblog{代码块等宽字体}{Menlo}\hau@decl@lmono{Menlo}}
+      {\IfFontExistsTF{Consolas}
+        {\hau@fblog{代码块等宽字体}{Consolas}\hau@decl@lmono{Consolas}}
+        % 兜底到 LM Mono 而非硬失败：代码块是试验性功能，规范未涉及代码字体，
+        % 不值得让整篇论文拒绝编译（故与宋/黑/楷的 fontfail 策略不同，但同样留痕）
+        {\hau@fblog{代码块等宽字体}{Latin Modern Mono}\hau@decl@lmono{Latin Modern Mono}}}}}
 
-% ---- 西文主字体（正文数字/字母，Times New Roman 及其 metric 兼容替代）----
-\ifhau@official
-  \IfFontExistsTF{Times New Roman}
-    {\hau@decl@latin{Times New Roman}}
-    {\hau@officialfail{Times New Roman}{西文主字体}}
-\else
-  \IfFontExistsTF{TeX Gyre Termes}
-    {\hau@decl@latin{TeX Gyre Termes}}
-    {\IfFontExistsTF{Times New Roman}
-      {\hau@fbwarn{西文主字体}{Times New Roman}\hau@decl@latin{Times New Roman}}
-      {\IfFontExistsTF{Liberation Serif}
-        {\hau@fbwarn{西文主字体}{Liberation Serif}\hau@decl@latin{Liberation Serif}}
-        {\IfFontExistsTF{DejaVu Serif}
-          {\hau@fbwarn{西文主字体}{DejaVu Serif}\hau@decl@latin{DejaVu Serif}}
-          {\hau@portablefail{西文主字体}}}}}
-\fi
+% ---- 西文主字体（正文数字/字母，官方唯一点名的 Times New Roman）----
+% TeX Live 因版权不携带真 TNR，携带 metric 兼容克隆 TeX Gyre Termes（字形几乎一致）；
+% 宋/黑/楷按官方的家族名从宽解释（任一真宋体等皆可），唯 TNR 此处从宽接受其克隆，
+% Termes 与真 TNR 均视为合规。portable 额外放宽到 Liberation/DejaVu serif。
+\IfFontExistsTF{TeX Gyre Termes}
+  {\hau@decl@latin{TeX Gyre Termes}}
+  {\IfFontExistsTF{Times New Roman}
+    {\hau@fblog{西文主字体}{Times New Roman}\hau@decl@latin{Times New Roman}}
+    {\ifhau@official
+       \hau@fontfail{西文主字体（Times New Roman 或 TeX Gyre Termes）}%
+     \else
+       \IfFontExistsTF{Liberation Serif}
+         {\hau@fblog{西文主字体}{Liberation Serif}\hau@decl@latin{Liberation Serif}}
+         {\IfFontExistsTF{DejaVu Serif}
+           {\hau@fblog{西文主字体}{DejaVu Serif}\hau@decl@latin{DejaVu Serif}}
+           {\hau@fontfail{西文主字体}}}%
+     \fi}}
 
 % ---- 字体切换命令（引用上面的声明，与主字体永远一致）----
 \newcommand{\songti}{\CJKfamily{hausong}}
 \newcommand{\heiti}{\CJKfamily{hauhei}}
 \newcommand{\kaiti}{\CJKfamily{haukai}}
+
+% ---- 实际选用字体的汇总留痕（送审核对用；font_test.tex 引用同一批 picked 宏）----
+\PackageInfo{hau-thesis}{\hau@mode 模式实际选用字体：
+  宋体=\hau@song@picked, 黑体=\hau@hei@picked, 楷体=\hau@kai@picked,
+  仿宋=\hau@mono@picked, 西文=\hau@latin@picked, 等宽=\hau@lmono@picked}
 
 % ==================== 正文行距 ====================
 % 规范：正文 5 号（10.5bp），行间距固定值 20 磅。

@@ -1,7 +1,7 @@
 % 字体测试文件
 % 加载与主模板完全相同的字体逻辑（../src/hau-thesis.sty，portable 模式），
 % 报告模板在本机实际选用的字体（级联短路结果，唯一权威），
-% 并检测送审所需 official 字体是否就绪。
+% 并检测 official（送审）模式的字体候选是否就绪。
 % 编译：latexmk font_test.tex（test/.latexmkrc 已将 ../src 加入 TEXINPUTS）
 \documentclass[a4paper,fontset=none]{ctexart}
 \usepackage[portable]{hau-thesis}
@@ -31,7 +31,7 @@
 \vspace{1em}
 
 本文件加载与主模板相同的字体逻辑（hau-thesis.sty，portable 模式），
-报告模板在本机实际选用的字体，并检测送审所需的 official 字体是否就绪。
+报告模板在本机实际选用的字体，并检测送审所需的 official 字体候选是否就绪。
 
 \subsection*{模板实际选用（portable 模式，短路级联结果）}
 
@@ -56,24 +56,49 @@
 若“模板实际选用”与“首选”不同，说明发生了系统字体回退：
 编译日志中会有对应的 PackageWarning（此版本不建议用于送审终稿）。
 
-\subsection*{official（送审）模式字体就绪检测}
+\subsection*{official（送审）模式字体候选检测}
 
-official 模式要求以下系统字体全部存在，缺失任何一个将拒绝编译（fail-fast）：
+official 模式按官方文字要求选用真宋体/真黑体/真楷体（官方从未点名任何
+微软专有字体）：TeX Live 的 Fandol 优先，系统 SimSun/Songti SC 等同属合规；
+西文用 TeX Gyre Termes（Times New Roman 的 metric 兼容克隆）或真 TNR。
+每个家族\textbf{任一候选 OK 即可}送审，全部 MISSING 才会拒绝编译（fail-fast）：
 
 \begin{center}
 \begin{tabular}{|l|l|l|}
   \hline
-  \textbf{字体} & \textbf{用途} & \textbf{状态} \\
+  \textbf{家族} & \textbf{official 候选（任一 OK 即合规）} & \textbf{状态} \\
   \hline
-  SimSun（宋体） & 正文 & \officialcheck{SimSun} \\
+  宋体（正文） & FandolSong & \officialcheck{FandolSong} \\
   \hline
-  SimHei（黑体） & 标题 & \officialcheck{SimHei} \\
+   & SimSun & \officialcheck{SimSun} \\
   \hline
-  KaiTi（楷体） & 图注、表注 & \officialcheck{KaiTi} \\
+   & Songti SC & \officialcheck{Songti SC} \\
   \hline
-  Times New Roman & 数字、字母 & \officialcheck{Times New Roman} \\
+   & STSong & \officialcheck{STSong} \\
   \hline
-  Consolas & 代码块等宽 & \officialcheck{Consolas} \\
+  黑体（标题） & FandolHei & \officialcheck{FandolHei} \\
+  \hline
+   & SimHei & \officialcheck{SimHei} \\
+  \hline
+   & Heiti SC & \officialcheck{Heiti SC} \\
+  \hline
+   & STHeiti & \officialcheck{STHeiti} \\
+  \hline
+  楷体（图注、表注） & FandolKai & \officialcheck{FandolKai} \\
+  \hline
+   & KaiTi & \officialcheck{KaiTi} \\
+  \hline
+   & Kaiti SC & \officialcheck{Kaiti SC} \\
+  \hline
+   & STKaiti & \officialcheck{STKaiti} \\
+  \hline
+   & AR PL KaitiM GB（TeX Live arphic-ttf） & \officialcheck{AR PL KaitiM GB} \\
+  \hline
+   & AR PL UKai CN & \officialcheck{AR PL UKai CN} \\
+  \hline
+  西文、数字 & TeX Gyre Termes & \officialcheck{TeX Gyre Termes} \\
+  \hline
+   & Times New Roman & \officialcheck{Times New Roman} \\
   \hline
 \end{tabular}
 \end{center}
@@ -104,7 +129,10 @@ official 模式要求以下系统字体全部存在，缺失任何一个将拒�
 
 \bigskip
 
-若上方“official 就绪检测”全部 OK，可在 main.tex 中改用
-\texttt{\string\usepackage[official]{hau-thesis}} 编译送审终稿。
+只要每个家族至少一个候选 OK，即可在 main.tex 中改用
+\texttt{\string\usepackage[official]{hau-thesis}} 编译送审终稿
+（TeX Live scheme-full 自带 Fandol 与 TeX Gyre，全平台开箱即满足）。
+official 模式发生 Fandol $\to$ 系统字体回退时，编译日志会留 PackageInfo
+（同为真宋/黑/楷，格式合规，仅字形有细微差异，送审前查日志核对即可）。
 
 \end{document}
