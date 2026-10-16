@@ -1,0 +1,29 @@
+% 7. 本科毕业论文（设计）评阅人评分表（11 行 × 6 列）
+\clearpage
+\thispagestyle{empty}
+\formhead{本科毕业论文（设计）评阅人评分表}
+
+\noindent\begin{tblr}{
+  % 宽度留 4pt 余量：tabularray 的空行盒按 \linewidth 整宽会略溢出
+  width = \dimexpr\linewidth-4pt\relax,
+  hspan = minimal,
+  colspec = {|X[3,c,m]|X[2,c,m]|X[2,c,m]|X[2,c,m]|X[2,c,m]|X[1,c,m]|},
+  hlines, vlines,
+  rows = {ht = 0.75cm, font = \formfont},
+  rowsep = 2pt,
+}
+学\hfill 院 & \SetCell[c=2]{c,m} & & 学生姓名 & \SetCell[c=2]{c,m} & \\
+学\hfill 号 & \SetCell[c=2]{c,m} & & 专业班级 & \SetCell[c=2]{c,m} & \\
+指导教师 & \SetCell[c=2]{c,m} & & 职\hfill 称 & \SetCell[c=2]{c,m} & \\
+题目名称 & \SetCell[c=5]{c,m} & & & & \\
+评价项目 & \SetCell[c=3]{c,m} 评价指标 & & & 指标分值 & 得分 \\
+选题及工作量 & \SetCell[c=3]{l,m} 1. 选题符合专业培养目标要求，有一定的理论意义或实用价值；2. 工作量饱满，难度适中，综合训练强。 & & & 20 & \\
+调查论证 & \SetCell[c=3]{l,m} 1. 考察、调研及查阅文献资料的能力；2. 具有收集、分析、综合和正确利用各种信息的能力。 & & & 20 & \\
+研究水平与实际能力 & \SetCell[c=3]{l,m} 1. 具有综合运用所学专业知识和基本技能分析与解决问题的能力；2. 论文研究方案设计合理，数据采集、计算、处理正确。 & & & 30 & \\
+论文撰写质量 & \SetCell[c=3]{l,m} 1. 论文结构严谨，层次清晰，结论正确，文理通顺，技术用语准确；2. 论文格式符合规范要求，图表完备、整洁，符号统一，编号齐全。 & & & 20 & \\
+学术水平与创新 & \SetCell[c=3]{l,m} 1. 有创新意识，有独特见解，对过去研究有改进或突破；2. 有一定学术水平和应用价值。 & & & 10 & \\
+\SetCell[c=5]{c,m} 合\hspace{2em}计 & & & & & \\
+\end{tblr}
+
+\vspace{1.5em}
+{\formfont\noindent 评阅人签名：\hfill 年\hspace{2em}月\hspace{2em}日\par}

@@ -1,0 +1,26 @@
+% 5. 本科毕业论文（设计）指导记录表（11 行 × 6 列）
+\clearpage
+\thispagestyle{empty}
+\formhead{本科毕业论文（设计）指导记录表}
+
+\noindent\begin{tblr}{
+  % 宽度留 4pt 余量：tabularray 的空行盒按 \linewidth 整宽会略溢出
+  width = \dimexpr\linewidth-4pt\relax,
+  hspan = minimal,
+  colspec = {|X[2,c,m]|X[1,c,m]|X[2,c,m]|X[2,c,m]|X[2,c,m]|X[2,c,m]|},
+  hlines, vlines,
+  rows = {ht = 0.9cm, font = \formfont},
+  rowsep = 2pt,
+}
+学\hfill 院 & & \SetCell[c=2]{c,m} 学生姓名 & & \SetCell[c=2]{c,m} & \\
+学\hfill 号 & & \SetCell[c=2]{c,m} 专业班级 & & \SetCell[c=2]{c,m} & \\
+指导教师 & & \SetCell[c=2]{c,m} 职\hfill 称 & & \SetCell[c=2]{c,m} & \\
+题目名称 & \SetCell[c=5]{c,m} & & & & \\
+时\hfill 间 & \SetCell[c=2]{c,m} 指\hspace{1em}导\hspace{1em}内\hspace{1em}容 & & \SetCell[c=2]{c,m} 学生执行情况 & & 指导教师签名 \\
+ & & & & & \\
+ & & & & & \\
+ & & & & & \\
+ & & & & & \\
+ & & & & & \\
+ & & & & & \\
+\end{tblr}

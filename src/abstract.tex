@@ -5,8 +5,8 @@
 \phantomsection
 \addcontentsline{toc}{section}{摘\hspace{2em}要}
 
-% 官方要求：摘要标题上面空一行
-\vspace*{\baselineskip}
+% 官方要求：摘要标题上面空一行。页首标定值 12.18pt（官方渲染基线 123.41，推导见 toc.tex）
+\vspace*{12.18pt}
 
 {
 \zihao{3}\heiti\centering
@@ -14,7 +14,11 @@
 \par
 }
 
-\vspace{\baselineskip}
+% 标题与正文的间距：官方渲染实测 25.92pt（标题基线→正文首行基线）。
+% 正文是固定 20 磅行距（不受替换字体影响，故渲染值可信），标题深度约 3.6、
+% 正文首行 ascent 约 17.4 → 中间另有约 6pt，用显式 6pt 命中（旧版 \vspace{\baselineskip}
+% = 20.07pt，多出 14pt）。
+\vspace{6pt}
 
 {
 \zihao{5}\songti
@@ -28,17 +32,18 @@ NE推荐施肥夏玉米施氮增产效应最大，氮肥农学效率、氮磷和
 \par
 }
 
-\vspace{0.5\baselineskip}
-
-{\zihao{5}\heiti\bfseries 关键词：}{\zihao{5}\songti 夏玉米；土壤质地；ASI 法推荐施肥}
+% 关键词行：官方 = **紧接正文末行的下一行**（间隔恰为一个正文行距 20pt，无额外空行），
+% 且**顶格**（官方渲染 x0 = 85.08pt = 正文左缘，无 2 字缩进）。
+% 旧版多了 \vspace{0.5\baselineskip}（+10pt）且继承了正文的 \parindent（+21pt）。
+\noindent{\zihao{5}\heiti\bfseries 关键词：}{\zihao{5}\songti 夏玉米；土壤质地；ASI 法推荐施肥}
 
 % ==================== 英文摘要 ====================
 \clearpage
 \phantomsection
 \addcontentsline{toc}{section}{Abstract}
 
-% 官方要求：Abstract 标题上面空一行
-\vspace*{\baselineskip}
+% 官方要求：Abstract 标题上面空一行。页首标定值 12.18pt（同目录/摘要，见 toc.tex）
+\vspace*{12.18pt}
 
 {
 \zihao{3}\bfseries\centering
@@ -46,7 +51,11 @@ Abstract
 \par
 }
 
-\vspace{\baselineskip}
+% 标题与正文的间距：官方渲染实测 25.92pt（标题基线→正文首行基线）。
+% 正文是固定 20 磅行距（不受替换字体影响，故渲染值可信），标题深度约 3.6、
+% 正文首行 ascent 约 17.4 → 中间另有约 6pt，用显式 6pt 命中（旧版 \vspace{\baselineskip}
+% = 20.07pt，多出 14pt）。
+\vspace{6pt}
 
 {
 \zihao{5}
@@ -75,9 +84,8 @@ fertilizer > N fertilizer in three soil textures.
 \par
 }
 
-\vspace{0.5\baselineskip}
-
-{\zihao{5}\bfseries Key words: }{\zihao{5} Summer maize; Soil texture; ASI recommend fertilization}
+% Key words 行：同中文摘要——紧接正文末行（无额外空行）、顶格
+\noindent{\zihao{5}\bfseries Key words: }{\zihao{5} Summer maize; Soil texture; ASI recommend fertilization}
 
 % 强制送出当前页：确保英文摘要页在 \pagenumbering{arabic} 生效前排完，拿到罗马页码
 \clearpage

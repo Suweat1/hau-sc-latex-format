@@ -1,0 +1,28 @@
+% 4. 本科毕业论文（设计）中期检查表（9 行 × 4 列）
+\clearpage
+\thispagestyle{empty}
+\formhead{本科毕业论文（设计）中期检查表}
+
+\noindent\begin{tblr}{
+  % 宽度留 4pt 余量：tabularray 的空行盒按 \linewidth 整宽会略溢出
+  width = \dimexpr\linewidth-4pt\relax,
+  hspan = minimal,
+  colspec = {|X[1,c,m]|X[2,c,m]|X[1,c,m]|X[2,c,m]|},
+  hlines, vlines,
+  rows = {ht = 0.85cm, font = \formfont},
+  rowsep = 2pt,
+}
+学\hfill 院 & & 学生姓名 & \\
+学\hfill 号 & & 专业班级 & \\
+指导教师 & & 计划完成时间 & \\
+题目名称 & \SetCell[c=3]{c,m} & & \\
+\SetCell[c=4]{l,m} 论文（设计）进度情况：\vspace{2.2cm} & & & \\
+\SetCell[c=4]{l,m} 学生学习态度和出勤情况：\vspace{2.2cm} & & & \\
+\SetCell[c=4]{l,m} 存在问题及解决措施：\vspace{2.2cm} & & & \\
+\SetCell[c=4]{l,m} 指导教师审核意见：\vspace{1.8cm}
+\hfill 指导教师签名：\hspace{4em}\par\vspace{0.5em}
+\hfill \signdate\hspace{2em} & & & \\
+\SetCell[c=4]{l,m} 系审核意见：\vspace{1.6cm}
+\hfill 系主任签名：\hspace{4em}\par\vspace{0.5em}
+\hfill \signdate\hspace{2em} & & & \\
+\end{tblr}

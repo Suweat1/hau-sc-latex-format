@@ -1,0 +1,65 @@
+% 2. 任务书封底（封面式信息 + 指导教师/答辩委员会评语）
+% 注：其中两栏评语与论文末尾的评语页（src/review.tex）内容同源
+% （原件：评语页在正文样本节5，封底在表格要求文档），两者都保留。
+\clearpage
+\thispagestyle{empty}
+\vspace*{2em}
+\formhead{本科生毕业论文（设计）}
+
+{
+\formfont
+\newcommand{\backfield}[1]{%
+  \par\noindent\hspace*{5em}{\makebox[4\ccwd][s]{#1}}\quad\underline{\hspace{7cm}}\par\vspace{0.8em}}
+\backfield{题\hfill 目}
+\backfield{学\hfill 院}
+\backfield{学生姓名}
+\backfield{学\hfill 号}
+\backfield{专业班级}
+\backfield{指导教师}
+\backfield{职\hfill 称}
+\par\vspace{0.5em}
+{\centering 撰写日期：\hspace{1.5em}年\hspace{2em}月\hspace{2em}日\par}
+}
+
+\vspace{1.5em}
+
+\noindent\begin{tblr}{
+  % 宽度留 4pt 余量：tabularray 的空行盒按 \linewidth 整宽会略溢出
+  width = \dimexpr\linewidth-4pt\relax,
+  hspan = minimal,
+  colspec = {|X[l,m]|},
+  hlines, vlines,
+  rows = {ht = 5.2cm, font = \formfont},
+  rowsep = 4pt,
+}
+指导教师评语（主要评价论文（设计）的工作量、试验数据的可靠性、主要内容与特点、写作水平等）：
+
+工作量：
+
+\vspace{0.6cm}
+试验数据的可靠性：
+
+\vspace{0.6cm}
+主要内容与特点、写作水平：
+
+\vspace{0.3cm}
+\hfill 签\hspace{1em}名：\hspace{4em}\par
+\vspace{0.5em}
+\hfill \signdate\hspace{2em}\par
+\\
+答辩委员会评语及论文（设计）成绩（主要评价论文（设计）的性质、难度、质量、综合训练、答辩情况、不足等。评定论文（设计）成绩）：
+
+性质、难度、质量：
+
+\vspace{0.6cm}
+学生的综合训练、答辩情况、不足等：
+
+\vspace{0.6cm}
+论文（设计）成绩：
+
+\vspace{0.3cm}
+\hfill 答辩委员会主席签字：\hspace{4em}\par
+\vspace{0.5em}
+\hfill \signdate\hspace{2em}\par
+\\
+\end{tblr}

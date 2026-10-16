@@ -1,0 +1,25 @@
+% 3. 本科毕业论文（设计）开题报告（8 行 × 4 列）
+\clearpage
+\thispagestyle{empty}
+\formhead{本科毕业论文（设计）开题报告}
+
+\noindent\begin{tblr}{
+  % 宽度留 4pt 余量：tabularray 的空行盒按 \linewidth 整宽会略溢出
+  width = \dimexpr\linewidth-4pt\relax,
+  hspan = minimal,
+  colspec = {|X[1,c,m]|X[2,c,m]|X[1,c,m]|X[2,c,m]|},
+  hlines, vlines,
+  rows = {ht = 0.85cm, font = \formfont},
+  rowsep = 2pt,
+}
+学\hfill 院 & & 专\hfill 业 & \\
+班\hfill 级 & & 学\hfill 号 & \\
+学生姓名 & & 指导教师 & \\
+题目名称 & \SetCell[c=3]{c,m} & & \\
+\SetCell[c=4]{l,m} 论文（设计）主要内容（包括采取的主要技术路线或方法）：\vspace{2.6cm} & & & \\
+\SetCell[c=4]{l,m} 论文（设计）预期成果：\vspace{2.2cm} & & & \\
+\SetCell[c=4]{l,m} 论文（设计）时间安排：\vspace{2.2cm} & & & \\
+\SetCell[c=4]{l,m} 指导教师意见：\vspace{1.8cm}
+\hfill 指导教师签名：\hspace{4em}\par\vspace{0.5em}
+\hfill \signdate\hspace{2em} & & & \\
+\end{tblr}

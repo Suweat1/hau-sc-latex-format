@@ -1,0 +1,30 @@
+% 行政表格区总入口（可选功能）
+% 由 main.tex 的 \ifshowforms 开关控制；每张表另起一页、不编页码。
+% 依赖 tabularray（在 main.tex 的 preamble 里随开关一起加载——\RequirePackage
+% 不能在正文中使用）。
+% 内容依据：../2.+论文各类表格相关要求.docx（解析产物 gen_template/refs/表格要求.md）
+
+% 表格区统一改为单倍行距：全局 \linespread{1.5873}（正文 20 磅行距）
+% 会把单元格行高撑到 23pt 级，导致表格区整体偏高；此处一次性归位。
+\linespread{1}\selectfont
+
+% 全网格边框 0.75pt：tabularray 的 hlines/vlines 走的是「默认线宽」，
+% 出厂值 0.4pt（实测渲染 0.398pt），与规范的 0.75pt 不符。
+% 该默认值由 \lTblrDefaultHruleWidthDim / \lTblrDefaultVruleWidthDim 提供
+% （tabularray.sty 的 solid 线型定义处读取），故在此一次性改写，9 张表无需各自重复。
+% 注：\SetTblrDefault/\SetTblrOuter 都不接受 hlines/rules 这类键，只能用这两个尺寸变量。
+\ExplSyntaxOn
+\dim_set:Nn \lTblrDefaultHruleWidthDim {0.75pt}
+\dim_set:Nn \lTblrDefaultVruleWidthDim {0.75pt}
+\ExplSyntaxOff
+
+
+\input{forms/form-task}          % 1 本科生毕业论文（设计）任务书
+\input{forms/form-task-back}     % 2 任务书封底（含指导教师/答辩委员会评语）
+\input{forms/form-proposal}      % 3 开题报告
+\input{forms/form-midterm}       % 4 中期检查表
+\input{forms/form-record}        % 5 指导记录表
+\input{forms/form-score-advisor} % 6 指导教师评分表
+\input{forms/form-score-reviewer}% 7 评阅人评分表
+\input{forms/form-score-defense} % 8 答辩评分表
+\input{forms/form-score-final}   % 9 综合成绩评分表

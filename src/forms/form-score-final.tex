@@ -1,0 +1,27 @@
+% 9. 本科毕业论文（设计）综合成绩评分表（10 行 × 5 列）
+\clearpage
+\thispagestyle{empty}
+\formhead{本科毕业论文（设计）综合成绩评分表}
+
+\noindent\begin{tblr}{
+  % 宽度留 4pt 余量：tabularray 的空行盒按 \linewidth 整宽会略溢出
+  width = \dimexpr\linewidth-4pt\relax,
+  hspan = minimal,
+  colspec = {|X[2,c,m]|X[2,c,m]|X[1,c,m]|X[2,c,m]|X[3,c,m]|},
+  hlines, vlines,
+  rows = {ht = 0.85cm, font = \formfont},
+  rowsep = 2pt,
+}
+学\hfill 院 & \SetCell[c=2]{c,m} & & 学生姓名 & \\
+学\hfill 号 & \SetCell[c=2]{c,m} & & 专业班级 & \\
+指导教师 & \SetCell[c=2]{c,m} & & 职\hfill 称 & \\
+题目名称 & \SetCell[c=4]{c,m} & & & \\
+\SetCell[c=5]{c,m} 综合成绩评定 & & & & \\
+\SetCell[c=2]{c,m} 指导教师成绩（占30\%） & & \SetCell[c=2]{c,m} 评阅人成绩（占30\%） & & 答辩成绩（占40\%） \\
+\SetCell[c=2]{c,m} & & \SetCell[c=2]{c,m} & & \\
+\SetCell[c=2]{c,m} 综合成绩（分值） & & \SetCell[c=3]{c,m} & & \\
+\SetCell[c=2]{c,m} 档\hspace{1em}次\hspace{1em}（优秀、良好、合格、不合格） & & \SetCell[c=3]{c,m} & & \\
+\SetCell[c=2]{l,m} 答辩委员会审定意见： & & \SetCell[c=3]{l,m} \vspace{1.6cm}
+\hfill 答辩委员会主席签字：\hspace{3em}\par\vspace{0.4em}
+\hfill \signdate\hspace{2em} & & \\
+\end{tblr}

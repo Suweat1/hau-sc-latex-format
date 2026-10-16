@@ -4,7 +4,28 @@
 % 字体模式：portable = 日常编译（默认，TeX Live 字体优先，回退系统字体留 PackageWarning）
 %           official = 送审终稿（只接受真宋/黑/楷体与 Termes/TNR，候选全缺才编译失败）
 \documentclass[a4paper,zihao=5,fontset=none]{ctexart}
-\usepackage[portable]{hau-thesis}
+% 宏包选项（只能写这一行 \usepackage，重复写会 Option clash）：
+%   portable       —— 日常编译模式（见文件头）
+%   dreamhanserif  —— 只把宋体家族的**粗档**换成梦源宋体 W12/W16（方正小标宋的替代）；
+%                     **常规档不动**，正文/摘要/目录条目/表格内文仍是之前的宋体。
+%                     （2026-10-16 拍板：小标宋观感合适，正文换回原宋体）
+%   zhuquefangsong —— 仿宋改用朱雀仿宋（**默认关闭**：用户 2026-10-16 评「不如之前的
+%                     FandolFang」，仿宋退回级联自带的 FandolFang；需要时可加上）
+% 字体选项语义是「**已安装才生效**」：命中则覆盖对应家族，未装只留一条
+% PackageWarning 并退回原有级联，不产生编译失败点。见根目录 README.md
+% 「推荐的开源中文字体」。不想要（或没装）就删掉对应选项。
+\usepackage[portable,dreamhanserif]{hau-thesis}
+
+% ==================== 功能开关 ====================
+% 行政表格（任务书/开题报告/中期检查表/指导记录表/4 张评分表/封底）：
+% 默认关闭，日常编译不产出；递送终版时改为 \showformstrue，
+% 9 张表会附在论文最后（每张另起一页、不编页码）。
+\newif\ifshowforms
+\showformsfalse
+% 表格区依赖 tabularray：只在启用时加载（须在 preamble，故写在这里而不是 forms/ 内）
+\ifshowforms
+  \RequirePackage{tabularray}
+\fi
 
 % ==================== 参考文献数据库 ====================
 \addbibresource{../ref/references.bib}
@@ -19,6 +40,9 @@
 \newcommand{\major}{农学}
 \newcommand{\advisor}{×××\quad 教授}
 \newcommand{\submitdate}{二〇二二年五月十日}
+% 声明/授权书/评语页的签名日期（官方样张为阿拉伯数字格式，留空由学生手填）。
+% 年月日三格一律留空——勿写死年份，否则跨年后模板会一直印出过期年份。
+\newcommand{\signdate}{\hspace{1.5em}年\hspace{1.5em}月\hspace{1.5em}日}
 
 % PDF 元数据
 \hypersetup{pdftitle={\thesistitle}, pdfauthor={\studentname}}
@@ -28,6 +52,10 @@
 
 % ---- 封面 ----
 \input{cover}
+
+% ---- 原创性声明、版权使用授权书（官方 20240520 样本新增的两页，不编页码） ----
+\input{declaration}
+\input{authorization}
 
 % ---- 目录（不编页码，官方样张如此） ----
 \input{toc}
@@ -48,5 +76,13 @@
 
 % ---- 致谢 ----
 \input{acknowledgements}
+
+% ---- 评语页（指导教师评语 / 答辩委员会评语，官方样本置于论文末尾） ----
+\input{review}
+
+% ---- 行政表格区（可选：\showformstrue 时附在最后） ----
+\ifshowforms
+  \input{forms/forms-all}
+\fi
 
 \end{document}

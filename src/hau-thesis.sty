@@ -38,6 +38,14 @@
 \SetupKeyvalOptions{family=hau@,prefix=hau@}
 \DeclareBoolOption[false]{official}
 \DeclareBoolOption[false]{portable}
+% 可选接入推荐的开源字体（两种模式均可叠加）：
+%   dreamhanserif  —— 替换宋体家族的**粗档**（方正小标宋简体的开源替代，见 \zihaobiaosong）；
+%                     常规档不动：正文仍是级联自带的真宋体（用户 2026-10-16 拍板）
+%   zhuquefangsong —— 仿宋（仿宋_GB2312 的开源替代）；默认关闭（观感不如 FandolFang）
+% 语义是「优先使用（若已安装）」：装了才生效，否则留警告并退回原级联。
+% 安装方法见根目录 README.md「推荐的开源中文字体」。
+\DeclareBoolOption[false]{dreamhanserif}
+\DeclareBoolOption[false]{zhuquefangsong}
 % 星号形式：不扫描 \documentclass 的全局选项，避免与 ctex 的 fontset=none 纠缠
 \ProcessKeyvalOptions*
 \ifhau@official
@@ -51,7 +59,7 @@
   \def\hau@mode{portable}
 \fi
 
-% ==================== 中文字体（宋/黑/楷，级联声明只此一份） ====================
+% ==================== 中文字体（宋/黑/楷/仿，级联声明只此一份） ====================
 % 每个家族的声明宏同时喂给主字体和 CJK 家族表，
 % \songti/\heiti/\kaiti 通过 \CJKfamily 引用同一份声明，
 % 从结构上消除"主字体链"与"字体命令链"两处逻辑分歧的可能。
@@ -59,6 +67,12 @@
   \def\hau@song@picked{#1}%
   \setCJKmainfont{#1}[#2]%
   \setCJKfamilyfont{hausong}{#1}[#2]%
+  % CJK mono（\texttt 与代码块里的中文）跟随**宋体**，不再挂在仿宋上：
+  % 用户 2026-10-16 拍板「正文只该出现宋体，仿宋只出现在声明/授权书两页」——
+  % 旧版照 ctex fandol 惯例把 CJK mono 与仿宋绑成一体，导致开启朱雀仿宋后
+  % 正文代码块里的中文也变成仿宋。中文方块字本就是全角等宽，宋体作 CJK mono
+  % 不影响对齐，且与正文字体一致。
+  \setCJKmonofont{#1}[#2]%
 }
 \newcommand{\hau@decl@hei}[2]{%
   \def\hau@hei@picked{#1}%
@@ -146,19 +160,22 @@
             {\hau@fblog{楷体}{AR PL UKai CN}\hau@decl@kai{AR PL UKai CN}{BoldFont=AR PL UKai CN}}
             {\hau@fontfail{楷体}}}}}}}
 
-% ---- CJK mono（\texttt/代码中的中文字符；仿宋为全角等宽惯例，同 ctex fandol fontset）----
-\newcommand{\hau@decl@mono}[2]{%
-  \def\hau@mono@picked{#1}%
-  \setCJKmonofont{#1}[#2]%
+% ---- 仿宋（**只**用于声明/授权书两页正文）----
+% 候选优先级：TeX Live 的 FandolFang → 官方样例用的 仿宋_GB2312 → 系统仿宋。
+% 注：CJK mono 已改由宋体家族承担（见 \hau@decl@song），本声明只管 \fangsong。
+\newcommand{\hau@decl@fang}[2]{%
+  \def\hau@fang@picked{#1}%
+  \setCJKfamilyfont{haufang}{#1}[#2]%
 }
-% 官方规范未涉及此位，两种模式共用此级联
 \IfFontExistsTF{FandolFang}
-  {\hau@decl@mono{FandolFang}{BoldFont=FandolFang-Regular}}
-  {\IfFontExistsTF{FangSong}
-    {\hau@fblog{仿宋}{FangSong}\hau@decl@mono{FangSong}{BoldFont=FangSong}}
-    {\IfFontExistsTF{STFangsong}
-      {\hau@fblog{仿宋}{STFangsong}\hau@decl@mono{STFangsong}{BoldFont=STFangsong}}
-      {\hau@fontfail{仿宋（CJK mono）}}}}
+  {\hau@decl@fang{FandolFang}{BoldFont=FandolFang-Regular}}
+  {\IfFontExistsTF{仿宋_GB2312}
+    {\hau@fblog{仿宋}{仿宋_GB2312}\hau@decl@fang{仿宋_GB2312}{BoldFont=仿宋_GB2312}}
+    {\IfFontExistsTF{FangSong}
+      {\hau@fblog{仿宋}{FangSong}\hau@decl@fang{FangSong}{BoldFont=FangSong}}
+      {\IfFontExistsTF{STFangsong}
+        {\hau@fblog{仿宋}{STFangsong}\hau@decl@fang{STFangsong}{BoldFont=STFangsong}}
+        {\hau@fontfail{仿宋}}}}}
 
 % ---- 西文等宽（代码块、\texttt；学校规范未规定代码字体，选主流编程等宽字体）----
 \newcommand{\hau@decl@lmono}[1]{%
@@ -199,15 +216,179 @@
            {\hau@fontfail{西文主字体}}}%
      \fi}}
 
+% ==================== 可选接入：推荐开源字体 ====================
+% 语义是「优先使用（若已安装）」——命中则覆盖对应家族，上面各条级联**原样保留**
+% 作兜底；未安装只留 PackageWarning 并退回原链，不引入任何新的编译失败点。
+% 覆盖必须写在各条级联**之后**（否则会被级联覆盖回去）。
+% 用 \hau@decl@* 覆盖而非直接改级联，是为了让 \hau@*@picked 与日志汇总同步反映实况。
+
+% ---- 梦源宋体 → **只替换宋体家族的粗档**（方正小标宋简体的替代）----
+% 语义（2026-10-16 用户拍板调整）：正文宋体保持级联自带的真宋体（TeX Live 上是 FandolSong），
+% 只有**加粗处**改用梦源宋体的粗档——封面子标题（\zihaobiaosong = 宋体 + \bfseries）、
+% 声明/授权书标题、目录一级条目、封面信息行的值。
+% 选档：Wn = 250 + 25(n-1)；粗档取 W12 = 525 / W16 = 625（贴近方正小标宋的较粗笔形），
+%       W20 = 725 ≈ Bold 兜底；不列 W8(425)/W9(450)/W10(475)——与常规档差距过小，等于没加粗。
+% 好处：不再有「只装单档字重 → \bfseries 静默失效」的坑（常规档始终是级联里的真宋体），
+%       粗档找不到就安静退回该家族自带的粗档，只是观感差些。
+\ifhau@dreamhanserif
+  \IfFontExistsTF{Dream Han Serif CN}
+    {\def\hau@dream@bold{}%
+     \@for\hau@w:=W12,W16,W20\do{%
+       \ifx\hau@dream@bold\@empty
+         \IfFontExistsTF{Dream Han Serif CN \hau@w}%
+           {\edef\hau@dream@bold{Dream Han Serif CN \hau@w}}{}%
+       \fi}%
+     \ifx\hau@dream@bold\@empty
+       \PackageWarningNoLine{hau-thesis}{dreamhanserif：未找到梦源宋体的粗档
+         （W12/W16/W20）。\MessageBreak
+         加粗处（封面子标题、声明/授权书标题等）继续用原有宋体自带的粗档；
+         \MessageBreak 安装方法见 README.md「推荐的开源中文字体」}%
+     \else
+       \edef\hau@dream@call{\noexpand\hau@decl@song{\hau@song@picked}{BoldFont=\hau@dream@bold}}%
+       \hau@dream@call
+     \fi}
+    {\PackageWarningNoLine{hau-thesis}{已启用 dreamhanserif，但未找到梦源宋体
+       （"Dream Han Serif CN"——注意只能按拉丁名检索）。\MessageBreak
+       加粗处继续用原有宋体自带的粗档；安装方法见 README.md「推荐的开源中文字体」}}
+\fi
+
+% ---- 朱雀仿宋 → 仿宋（兼作 CJK mono）----
+% 家族名实为 "Zhuque Fangsong (technical preview)"，括号使 luaotfload 无法按名检索，
+% 因此只能按**去掉扩展名的文件名**引用；它只有 Regular 一档，BoldFont 指回自身。
+\ifhau@zhuquefangsong
+  \IfFontExistsTF{ZhuqueFangsong-Regular}
+    {\hau@decl@fang{ZhuqueFangsong-Regular}{BoldFont=ZhuqueFangsong-Regular}}
+    {\PackageWarningNoLine{hau-thesis}{已启用 zhuquefangsong，但未找到
+       "ZhuqueFangsong-Regular"（朱雀仿宋只能按文件名检索）。\MessageBreak
+       继续使用原有仿宋级联；安装方法见 README.md「推荐的开源中文字体」}}
+\fi
+
 % ---- 字体切换命令（引用上面的声明，与主字体永远一致）----
 \newcommand{\songti}{\CJKfamily{hausong}}
 \newcommand{\heiti}{\CJKfamily{hauhei}}
 \newcommand{\kaiti}{\CJKfamily{haukai}}
+\newcommand{\fangsong}{\CJKfamily{haufang}}
+
+% ---- 方正小标宋简体的合规替代 ----
+% 官方批注要求「方正小标宋简体」（商业字体，本机与 TeX Live 均无，
+% 拍板用真宋体加粗替代——小标宋本属宋体家族，为标题用宋）。
+% 用于：封面子标题、原创性声明/版权授权书标题、行政表格大标题。
+% 定义成「宋体家族 + \bfseries」的好处：换宋体只改一处、此宏自动跟随。
+%   · 默认（FandolSong）：取 FandolSong-Bold；
+%   · 启用 dreamhanserif 后：自动取梦源宋体的 BoldFont 档（如 W12/W16），
+%     更贴近方正小标宋的较粗笔形，无需改动本宏。
+% 若将来拿到方正小标宋简体正品，只需在此宏内改为对应字体家族即可（全模板一处）。
+\newcommand{\zihaobiaosong}{\songti\bfseries}
 
 % ---- 实际选用字体的汇总留痕（送审核对用；font_test.tex 引用同一批 picked 宏）----
 \PackageInfo{hau-thesis}{\hau@mode 模式实际选用字体：
   宋体=\hau@song@picked, 黑体=\hau@hei@picked, 楷体=\hau@kai@picked,
-  仿宋=\hau@mono@picked, 西文=\hau@latin@picked, 等宽=\hau@lmono@picked}
+  仿宋=\hau@fang@picked, 西文=\hau@latin@picked, 等宽=\hau@lmono@picked}
+
+% ==================== 前置页（原创性声明 / 版权使用授权书） ====================
+% 版式依据：官方样本节2/项1-22（《本科论文封皮及撰写格式20240520.doc》）
+%   标题：方正小标宋 22pt（合规替代见 \zihaobiaosong）、居中、固定行距 33 磅；
+%   正文：仿宋_GB2312 三号 16pt、1.5 倍行距、段后 6pt、
+%         左缩进 17.95pt + 首行缩进 36.15pt（官方 docx w:firstLine=723 twips，
+%         渲染实测 36.24pt；= 2.26 字，系原文按 18pt 字宽记录的遗留，
+%         但已拍板以官方数值为准而非「语义 2 字」的 32pt）。
+% 签名/日期行在原 .doc 中用「缩进 + 半角空格」定位；本机与 TeX Live 均无
+%   仿宋_GB2312，空格宽度会随替代字体漂移，故与 Word 版一致改用等效的
+%   绝对缩进（\hspace*），数值由官方缩进+空格数换算而来（1 半角空格 = 8pt）。
+% 加粗不对称（官方实测，见 gen_template/refs/前置页元数据对照.md）：
+%   封面子标题 26pt **加粗**、声明页标题 22pt **不加粗**、授权书标题 22pt **不加粗**。
+%   故此处用 \songti（常规字重）而非 \zihaobiaosong；封面仍走 \zihaobiaosong。
+\newcommand{\decltitle}[1]{%
+  % \linespread{1}：官方固定行距 33 磅，不写会被全局 \linespread{1.5873} 放大成 52pt
+  {\centering\linespread{1}\fontsize{22bp}{33bp}\selectfont\songti #1\par}}
+
+\newenvironment{declbody}{%
+  \begingroup
+  % 官方「1.5 倍行距」= 1.5 × 1.2 倍字号 = 28.8pt（Word 语义）；
+  % \linespread{1} 必须显式写：全局 \linespread{1.5873} 会再乘一遍。
+  \fangsong\linespread{1}\fontsize{16bp}{28.8bp}\selectfont
+  \setlength{\leftskip}{17.95pt}%
+  % 官方 docx w:firstLine="723" = 36.15pt（渲染实测 36.24pt）；不是 2\ccwd=32pt。
+  \setlength{\parindent}{36.15pt}%
+  \setlength{\parskip}{6pt}%
+  \ignorespaces
+}{%
+  \par\endgroup
+}
+
+% 签名/日期行：绝对缩进（不受首行缩进影响），用法 \declsignline{198pt}{指导教师签名：}
+% 字体字号与声明正文完全一致（官方节2/项8-10、19-21 均为 仿宋_GB2312 16pt、
+% 「正文文本缩进」样式：1.5 倍行距、段后 6pt）——签名行在 declbody 之外，
+% 必须自带字体设置，否则会落到正文五号宋体上。
+\newcommand{\declsignline}[2]{%
+  \begingroup
+  \fangsong\linespread{1}\fontsize{16bp}{28.8bp}\selectfont
+  \par\noindent\hspace*{#1}#2\par
+  \vspace{6pt}%
+  \endgroup}
+
+% ---- 评语页（指导教师评语 / 答辩委员会评语）----
+% 官方节5/项1：**一页**、2 行 1 列表格（换掉了原先两页 23.5cm tcolorbox 的写法）。
+% 几何全部取自官方渲染页（_render_orig 第 16 页）实测：
+%   表宽 426.58pt ≈ 本模板正文宽 15cm(425.2pt)；边框 0.5pt（Word w:sz="4"）；
+%   两行高 360.5pt / 326.0pt（合计 686.5pt，正文高 24.7cm=700.2pt，一页放得下）；
+%   单元格左右内边距 5.67pt；单元格文字宋体 12pt、**固定行距 20pt**
+%   （Word w:line="400" w:lineRule="exact"）。
+% 用 LaTeX 自带 tabular（不用 tabularray——它只在 \ifshowforms 时才加载，
+%  不能出现在默认编译路径里）。\vspace 的数值来自官方渲染页相邻基线的差值
+%  减去一个 \baselineskip(20pt)；签名/日期行的横向定位用 \hspace* 绝对缩进，
+%  数值同样取自官方渲染页实测 x0（Word 靠「缩进 + 半角空格」定位，空格宽度
+%  会随替代字体漂移，故与前置页一致改用绝对缩进）。
+\newenvironment{reviewtable}{%
+  \par\noindent\begingroup
+  \songti\linespread{1}\fontsize{12bp}{20bp}\selectfont
+  \setlength{\parindent}{0pt}%
+  \setlength{\arrayrulewidth}{0.5pt}%
+  \setlength{\tabcolsep}{5.67pt}%
+  \setlength{\reviewcolwidth}{\dimexpr\linewidth-1pt\relax}%
+  % 行高必须精确等于官方值（360.5pt / 326pt），靠单元格里的定高 \parbox 直接给定：
+  %   · \arraystretch 必须归零——否则 array 会在每行额外加 \@arstrutbox 的深度
+  %     （实测 +5.85pt），行高就不精确了；
+  %   · 不能用 p 列：实测在 p 列里 `\\[d]` 与行末负提升 \rule 都**不影响行高**
+  %     （最小样例中有效、在本文件里无效，原因未明），故改用 l 列 + \parbox。
+  \renewcommand{\arraystretch}{0}%
+  % 表格整体比正文宽 2×5.67pt（官方表框比正文左缘各探出 5.67pt，
+  % 见 _render_orig p16：表框 79.41/505.99，正文缘 85.08/500.32）。
+  % 故左移 5.67pt 悬挂进页边距；\hfuzz 放宽以免这 5.67pt 报 Overfull。
+  \hfuzz=6pt
+  \hspace*{-5.67pt}%
+  \begin{tabular}{|l|}%
+  \hline
+}{%
+  \hline
+  \end{tabular}\par\endgroup
+}
+\newlength{\reviewcolwidth}
+% 评语页单元格：#1 = 行高，内容首行顶对齐、余下留白固定在行末。
+\newcommand{\reviewcell}[2]{%
+  \parbox[t][#1][t]{\reviewcolwidth}{#2}}
+% 评语页单元格内的签名行：绝对左缩进 #1（相对单元格文字左缘），内容 #2。
+\newcommand{\reviewsign}[2]{%
+  \par\noindent\hspace*{#1}#2\par}
+
+% ==================== 行政表格区（可选，默认不编译） ====================
+% 由 main.tex 的 \ifshowforms 开关控制：默认关闭，递送终版时置 true，
+% 9 张行政表格附在论文最后（每张另起一页、无页码），内容源
+% ../2.+论文各类表格相关要求.docx（解析见 gen_template/refs/表格要求.md）。
+% 版式（统一规范风格）：校名/表名二号居中（校名用 \zihaobiaosong，表名黑体）、
+% 表内五号宋体、数字自动走 Times New Roman、边框 0.75pt（见 forms-all.tex 的 \SetTblrDefault）。
+% 依赖 tabularray —— 仅在启用时由 forms/forms-all.tex 加载，主模板不受影响。
+\newcommand{\formhead}[1]{%
+  \begin{center}
+    {\zihao{2}\zihaobiaosong 河南农业大学\par}
+    \vspace{0.5em}
+    {\zihao{2}\heiti #1\par}
+  \end{center}
+  \vspace{0.6em}
+}
+% 表内五号宋体（与论文正文同字号；数字自动走 Times New Roman）。
+% 选五号而非小四：答辩评分表 22 行，小四会溢出页面。
+\newcommand{\formfont}{\songti\linespread{1}\fontsize{10.5bp}{15bp}\selectfont}
 
 % ==================== 正文行距 ====================
 % 规范：正文 5 号（10.5bp），行间距固定值 20 磅。
@@ -412,6 +593,11 @@
 % 序号格式：[1] 左顶格
 \DeclareFieldFormat{labelnumberwidth}{[#1]}
 \setlength{\biblabelsep}{4pt}
+% 注：曾试过 \renewcommand{\bibsetup}{\setlength{\topsep}{0pt}…} 想压掉
+% \printbibliography 首条前的 list 间距。实测定量结论：**覆盖 \bibsetup 本身只值 2pt，
+% 且与 \topsep 填多少无关**（填 0pt 与填 40pt 重编，标题→首条基线差完全一样），
+% 属机制未明的偶然副作用，不值得留在模板里，故已删除。参考文献页与其纠结这 2pt，
+% 不如看绝对位置：我们首条基线 113.15 对官方渲染 112.25（差 0.90pt）——已经对齐。
 
 % ==================== 超链接 ====================
 \RequirePackage{hyperref}

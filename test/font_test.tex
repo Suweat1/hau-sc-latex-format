@@ -1,7 +1,8 @@
 % 字体测试文件
 % 加载与主模板完全相同的字体逻辑（../src/hau-thesis.sty，portable 模式），
 % 报告模板在本机实际选用的字体（级联短路结果，唯一权威），
-% 并检测 official（送审）模式的字体候选是否就绪。
+% 并检测 official（送审）模式的字体候选是否就绪，
+% 以及推荐的开源字体（梦源宋体 / 朱雀仿宋）是否已按根目录 README.md 装好。
 % 编译：latexmk font_test.tex（test/.latexmkrc 已将 ../src 加入 TEXINPUTS）
 \documentclass[a4paper,fontset=none]{ctexart}
 \usepackage[portable]{hau-thesis}
@@ -18,6 +19,7 @@
 \newcommand{\picksong}{\hau@song@picked}
 \newcommand{\pickhei}{\hau@hei@picked}
 \newcommand{\pickkai}{\hau@kai@picked}
+\newcommand{\pickfang}{\hau@fang@picked}
 \newcommand{\picklatin}{\hau@latin@picked}
 \newcommand{\picklmono}{\hau@lmono@picked}
 \makeatother
@@ -45,6 +47,8 @@
   黑体（标题） & \pickhei & FandolHei \\
   \hline
   楷体（图注、表注） & \pickkai & FandolKai \\
+  \hline
+  仿宋（\textbf{只用于}声明/授权书两页正文） & \pickfang & FandolFang \\
   \hline
   西文、数字 & \picklatin & TeX Gyre Termes \\
   \hline
@@ -96,12 +100,64 @@ official 模式按官方文字要求选用真宋体/真黑体/真楷体（官方
   \hline
    & AR PL UKai CN & \officialcheck{AR PL UKai CN} \\
   \hline
+  仿宋（声明/授权书正文） & FandolFang & \officialcheck{FandolFang} \\
+  \hline
+   & 仿宋\_GB2312（官方样例用） & \officialcheck{仿宋_GB2312} \\
+  \hline
+   & FangSong & \officialcheck{FangSong} \\
+  \hline
+   & STFangsong & \officialcheck{STFangsong} \\
+  \hline
   西文、数字 & TeX Gyre Termes & \officialcheck{TeX Gyre Termes} \\
   \hline
    & Times New Roman & \officialcheck{Times New Roman} \\
   \hline
 \end{tabular}
 \end{center}
+
+\subsection*{推荐开源字体检测（可选增强）}
+
+以下两款开源字体\textbf{不装也能正常编译}（模板以 TeX Live 自带字体 + 系统字体兜底），
+仅用于获得\textbf{更接近官方样例的字形}——它们是「方正小标宋简体」与「仿宋\_GB2312」
+的开源替代。安装方法见根目录 \texttt{README.md}，各平台兜底情况见
+同目录 \texttt{README.md}。
+
+\textbf{注意字重号不是「越大越常用」}：梦源宋体的字重线性对应
+Wn = 250 + 25$\times$(n$-$1)，故 \textbf{W7 = 400 = 常规宋体}，
+\textbf{W6 = 375 比常规宋体还细}；模拟小标宋这类较粗的标题宋应取 \textbf{W12–W16} 档。
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+  \hline
+  \textbf{字体} & \textbf{LuaLaTeX 中的字体名} & \textbf{状态} \\
+  \hline
+  梦源宋体（家族名） & Dream Han Serif CN & \officialcheck{Dream Han Serif CN} \\
+  \hline
+   & Dream Han Serif CN W6（比常规细，本模板不用） & \officialcheck{Dream Han Serif CN W6} \\
+  \hline
+   & Dream Han Serif CN W7（常规档，本模板\textbf{不需要}） & \officialcheck{Dream Han Serif CN W7} \\
+  \hline
+   & Dream Han Serif CN W12（\textbf{模板默认用它作宋体粗档}） & \officialcheck{Dream Han Serif CN W12} \\
+  \hline
+  朱雀仿宋 & ZhuqueFangsong-Regular（须用文件名） & \officialcheck{ZhuqueFangsong-Regular} \\
+  \hline
+\end{tabular}
+\end{center}
+
+两点易踩的坑：
+
+\begin{itemize}
+  \item 中文名\textbf{一律查不到}。「梦源宋体 CN」「朱雀仿宋」在 luaotfload 索引里都不存在，
+        只能用拉丁名或文件名。
+  \item 朱雀仿宋的家族名实为 \texttt{Zhuque Fangsong (technical preview)}，
+        名字中的括号会使 luaotfload 无法按名检索，因此只能写成去掉扩展名的文件名
+        \texttt{ZhuqueFangsong-Regular}。
+\end{itemize}
+
+两款字体\textbf{都不参与本文件的字体选择}。模板里 \texttt{src/main.tex} 已默认带
+\texttt{dreamhanserif}（只换宋体的\textbf{粗档}＝小标宋替代，正文宋体不动）；
+\texttt{zhuquefangsong} 默认关闭。两个选项都是「已安装才生效」，未装只留警告并退回
+原有级联。安装与字重选择见根目录 \texttt{README.md}「推荐的开源中文字体」。
 
 \subsection*{字体渲染验证}
 
@@ -121,18 +177,22 @@ official 模式按官方文字要求选用真宋体/真黑体/真楷体（官方
 
 \bigskip
 
+{\fangsong\textbf{仿宋（声明/授权书正文）：}本人郑重声明：所呈交的毕业论文（设计），是本人在指导教师指导下进行研究工作所取得的成果。}
+
+\bigskip
+
 {\textbf{西文（\picklatin）：}The quick brown fox jumps over the lazy dog. 0123456789}
 
 \bigskip
 
-{\ttfamily\textbf{等宽（\picklmono）：}print("don't") 0O1lI \textbackslash n \# `ls` 引号应为直引号}
+{\ttfamily\textbf{等宽（\picklmono）：}print("don't") 0O1lI \textbackslash n \# `ls` 引号应为直引号；中文随宋体：注释/字符串}
 
 \bigskip
 
-只要每个家族至少一个候选 OK，即可在 main.tex 中改用
-\texttt{\string\usepackage[official]{hau-thesis}} 编译送审终稿
+只要每个家族至少一个候选 OK，即可把 main.tex 中
+\texttt{hau-thesis} 的选项改为 \texttt{official} 编译送审终稿
 （TeX Live scheme-full 自带 Fandol 与 TeX Gyre，全平台开箱即满足）。
 official 模式发生 Fandol $\to$ 系统字体回退时，编译日志会留 PackageInfo
-（同为真宋/黑/楷，格式合规，仅字形有细微差异，送审前查日志核对即可）。
+（同为真宋/黑/楷/仿，格式合规，仅字形有细微差异，送审前查日志核对即可）。
 
 \end{document}

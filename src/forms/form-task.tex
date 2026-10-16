@@ -1,0 +1,39 @@
+% 1. 本科生毕业论文（设计）任务书
+\clearpage
+\thispagestyle{empty}
+\formhead{本科生毕业论文（设计）任务书}
+
+{
+\formfont
+\newcommand{\taskfield}[1]{%
+  \par\noindent\hspace*{5em}{\makebox[4\ccwd][s]{#1}}\quad\underline{\hspace{7cm}}\par\vspace{0.8em}}
+\taskfield{题\hfill 目}
+\taskfield{学\hfill 院}
+\taskfield{学生姓名}
+\taskfield{学\hfill 号}
+\taskfield{专业班级}
+\taskfield{指导教师}
+\taskfield{职\hfill 称}
+\par\vspace{0.5em}
+\hfill 年\hspace{2em}月\hspace{2em}日\hspace{5em}
+\par
+}
+
+\vspace{1.5em}
+
+\noindent\begin{tblr}{
+  % 宽度留 4pt 余量：tabularray 的空行盒按 \linewidth 整宽会略溢出
+  width = \dimexpr\linewidth-4pt\relax,
+  hspan = minimal,
+  colspec = {|X[l,m]|},
+  hlines, vlines,
+  rows = {ht = 3.0cm, font = \formfont},
+  rowsep = 4pt,
+}
+论文（设计）主要内容：\\
+论文（设计）基本要求：\\
+论文（设计）主要参考资料：\\
+\end{tblr}
+
+\vspace{2em}
+{\formfont\noindent 指导教师签名：\hfill 年\hspace{2em}月\hspace{2em}日\par}

@@ -2,8 +2,14 @@
 \clearpage
 \thispagestyle{empty}
 
-% 官方要求：目录标题上面空一行
-\vspace*{\baselineskip}
+% 官方要求：目录标题上面空一行。
+% 页首位置用「标定法」定值（同声明页 16.6pt / 授权书页 11.8pt）：
+%   目标 = 官方渲染页目录标题基线 123.41pt；
+%   实测 vspace*{\baselineskip}(20.07pt) → 131.30pt，故 20.07 − 7.89 = 12.18pt。
+% ⚠ 别把它当「一行」的语义值：131.30 里含引擎页首 ~23.5pt 的 \topskip 一次性效应，
+%   20.07 只是上一段（仿宋 16bp）遗留的 \baselineskip —— 见 CLAUDE.md 第一节规则 2。
+%   摘要 / Abstract / 致谢 三处同值（官方渲染基线同为 123.41）。
+\vspace*{12.18pt}
 
 % 目录深度：只显示三级
 \setcounter{tocdepth}{3}
@@ -15,14 +21,24 @@
 \par
 }
 
-\vspace{1.5\baselineskip}
+% 官方：段前 0 行、段后 1.5 行。Word 中「1 行」= 文档网格行高 15.6pt，
+% 故段后 = 1.5 × 15.6 = 23.4pt（与 Word 版实现一致；不用 \baselineskip，
+% 否则会继承正文 20pt 行高而偏大）。
+\vspace{23.4pt}
 
-% 目录内容：小四号宋体，1.5倍行距（Word 1.5 倍的通行近似，可微调）
+% 目录内容：小四号宋体，1.5 倍行距（= 1.5×1.2×12 = 21.6pt，官方各级条目行距一致）
 {
 \zihao{-4}\songti
 \linespread{1.5}\selectfont
-\renewcommand{\contentsname}{}
-\tableofcontents
+\makeatletter
+% ① article 类的 \l@section 自带 \addvspace{1.0em}（12pt 字号下 = 12pt），
+%    使**一级条目之间**多出一截；官方目录各级条目行距一致，故屏蔽之。
+\let\addvspace\@gobble
+% ② 直接用 \@starttoc 而非 \tableofcontents：后者的 \section*{\contentsname}
+%    会额外排一个空的「目录」标题行（还带 section 的前后间距），
+%    而标题已由上方手工排好、段后 23.4pt 也是照官方给的。
+\@starttoc{toc}
+\makeatother
 }
 
 % 主动送出目录页：确保它在 \pagenumbering{Roman} 生效前排完，

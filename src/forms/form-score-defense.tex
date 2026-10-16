@@ -1,0 +1,37 @@
+% 8. 本科毕业论文（设计）答辩评分表（22 行 × 7 列；第 5-12 行首列纵向合并）
+\clearpage
+\thispagestyle{empty}
+\formhead{本科毕业论文（设计）答辩评分表}
+
+\noindent\begin{tblr}{
+  % 宽度留 4pt 余量：tabularray 的空行盒按 \linewidth 整宽会略溢出
+  width = \dimexpr\linewidth-4pt\relax,
+  hspan = minimal,
+  colspec = {|X[3,c,m]|X[1,c,m]|X[1,c,m]|X[1,c,m]|X[2,c,m]|X[2,c,m]|X[1,c,m]|},
+  hlines, vlines,
+  rows = {ht = 0.45cm, font = \formfont},
+  rowsep = 1.5pt,
+}
+学\hfill 院 & \SetCell[c=3]{c,m} & & & 学生姓名 & \SetCell[c=2]{c,m} & \\
+学\hfill 号 & \SetCell[c=3]{c,m} & & & 专业班级 & \SetCell[c=2]{c,m} & \\
+指导教师 & \SetCell[c=3]{c,m} & & & 职\hfill 称 & \SetCell[c=2]{c,m} & \\
+题目名称 & \SetCell[c=6]{c,m} & & & & & \\
+\SetCell[r=8]{c,m} 答辩小组成员 & 姓名 & 职称 & \SetCell[c=3]{c,m} 系别 & & & 签名 \\
+ & & & \SetCell[c=3]{c,m} & & & \\
+ & & & \SetCell[c=3]{c,m} & & & \\
+ & & & \SetCell[c=3]{c,m} & & & \\
+ & & & \SetCell[c=3]{c,m} & & & \\
+ & & & \SetCell[c=3]{c,m} & & & \\
+ & & & \SetCell[c=3]{c,m} & & & \\
+ & & & \SetCell[c=3]{c,m} & & & \\
+评价项目 & \SetCell[c=4]{c,m} 评价指标 & & & & 指标分值 & 得分 \\
+答辩准备 & \SetCell[c=4]{l,m} 准备工作充分，答辩材料齐全，时间符合要求，着装得体。 & & & & 10 & \\
+自述总结 & \SetCell[c=4]{l,m} 思路清晰，语言表达准确，概念清楚，论点正确，实验（论证）方法科学，分析归纳合理。 & & & & 40 & \\
+论文撰写质量 & \SetCell[c=4]{l,m} 论文结构严谨，层次清晰，结论正确，文理通顺，格式符合规范要求。 & & & & 10 & \\
+创\hfill 新 & \SetCell[c=4]{l,m} 有创新意识、独特见解，有一定学术水平和应用价值。 & & & & 10 & \\
+答\hfill 辩 & \SetCell[c=4]{l,m} 正确回答所提出的问题，有理论依据，基本概念清楚。 & & & & 30 & \\
+\SetCell[c=6]{c,m} 合\hspace{2em}计 & & & & & & \\
+\SetCell[c=7]{l,m} 答辩小组组长签名：\hfill 年\hspace{2em}月\hspace{2em}日\hspace{2em} & & & & & & \\
+\SetCell[c=7]{l,m} 答辩中提出的主要问题及学生回答的情况：\vspace{1.2cm} & & & & & & \\
+\SetCell[c=7]{l,m} \vspace{0.8cm} & & & & & & \\
+\end{tblr}

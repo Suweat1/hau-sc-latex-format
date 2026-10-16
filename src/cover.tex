@@ -1,51 +1,74 @@
 % 封面页
+% 版式依据：官方《本科论文封皮及撰写格式20240520.doc》节1/项66-82（封面样例）
+% 说明：原件封面页顶有 14 个垫空段落（原作者排版垫行），用户手工复制版（效果基准）
+%       无空行，故此处校徽直接从正文区顶开始——既定裁决，见
+%       gen_template/refs/手动docx对比报告.md §二.1。
 \thispagestyle{empty}
 
-% 校徽（左上角）
-\noindent\hspace*{-0.5cm}\includegraphics[height=2cm]{../res/schoolbadge.png}
+% ---- 校徽：左对齐，显示 64.8×64.8pt = 2.286cm 正方形（官方项66）----
+\noindent\includegraphics[width=2.286cm]{../res/schoolbadge.png}
 
-\vspace{0.3cm}
+% ---- 书法校名：居中，显示 297.7×48.9pt = 10.5×1.72cm，段前 1.5 行 = 23.4pt（项67）----
+\vspace{23.4pt}
+{\centering\includegraphics[width=10.5cm]{../res/schoolname.png}\par}
 
-% 校名（图片）
-\begin{center}
-  \includegraphics[height=2.5cm]{../res/schoolname.png}
-\end{center}
+% ---- 校名子标题：官方批注「方正小标宋简体，1号」26pt，段前 15.6pt，单倍行距（项68）
+%      字体见 hau-thesis.sty 的 \zihaobiaosong（合规替代）----
+\vspace{15.6pt}
+% \linespread{1}：项3 要求单倍行距，不写会被全局 \linespread{1.5873} 把 26pt 的
+% 行高撑成 49.5pt，子标题基线被推低约 18pt（官方渲染实测校名图底→子标题基线 47.3pt）。
+{\centering\linespread{1}\zihao{1}\zihaobiaosong 本科生毕业论文（设计）\par}
 
-\vspace{0.3cm}
+% ---- 题目区间（项5-6）：子标题与中文题目之间有一个空段（项4，1.5 倍行距 @22pt
+%      ≈ 39.6pt 的行高），故此处给 39.7pt；实测子标题→中文题目基线差 72.0pt，
+%      与官方语义一致（官方渲染 82.92 含替换字体放大，不作准）。
+%      中文题目与英文题目是**相邻段落、中间没有空段**（故这两行之间不得加 \vspace）----
+\vspace{39.7pt}
+{\centering\zihao{-2}\heiti\linespread{1.5}\selectfont\bfseries \thesistitle\par}
+{\centering\zihao{-2}\linespread{1.5}\selectfont\bfseries \thesistitleEN\par}
 
-% 论文类型
-{\zihao{1}\songti\bfseries\centering 本科生毕业论文（设计）\par}
-
-% 弹性间距：三处 \vfill 均摊剩余空间，保证封面恰好占一页（不会因题目换行/信息增减溢出）
-\vfill
-
-% 中文题目
-{\zihao{-2}\heiti\bfseries\centering \thesistitle \par}
-
-\vspace{0.5cm}
-
-% 英文题目
-{\zihao{-2}\bfseries\centering \thesistitleEN \par}
-
-\vfill
-
-% 信息栏
+% ---- 信息行（项9-15）：首行缩进 5 字、1.8 倍行距（15pt 字号 → 32.4pt = 1.8×1.2×15）、
+%      标签黑体小三并在 4 字位内分散对齐、值宋体小三加粗 + 下划线（等宽，右端对齐）
+%      注：值超过 16 字位时会溢出下划线框，长专业名请自行缩短
+\vspace{2\baselineskip}
 {
-\zihao{-3}\songti\centering
-\renewcommand{\arraystretch}{1.8}
-% 官方要求：填写内容下有黑色横线，且横线要对齐（等宽）
-\newcommand{\coverline}[1]{\underline{\makebox[16em][c]{#1}}}
-\begin{tabular}{r@{\hspace{0.5em}：\hspace{0.5em}}l}
-  学\hfill 院 & \coverline{\department} \\
-  学生姓名     & \coverline{\studentname} \\
-  学\hfill 号 & \coverline{\stuid} \\
-  专\hfill 业 & \coverline{\major} \\
-  指导教师     & \coverline{\advisor} \\
-\end{tabular}
+% 官方 1.8 倍行距（15pt 字号）= 1.8 × 1.2 × 15 = 32.4pt。
+% ⚠ 勿用官方渲染页实测的 49.08pt——那是渲染时「宋体」被替换成 PingFang
+%   （行高 1.818em）的假象：1.8 × 1.818em × 15 = 49.08。docx XML 真源写的是
+%   w:line="432" auto，即语义上的 1.8 倍（见记忆 docx-xml-vs-render-evidence）。
+% 必须显式 \linespread{1}，否则被全局 \linespread{1.5873} 再乘一遍
+\songti\linespread{1}\fontsize{15bp}{32.4bp}\selectfont
+% 每个信息行的构造（官方 docx 节1/项74-80 逐 run 还原）：
+%   首行缩进 5 字 → 标签（黑体小三，2 字标签用 4 个半角位撑开 = 4 字位）
+%   → 下划线区：官方 docx 每行都是「若干下划线半角空格 + 值 + 其余下划线半角空格」，
+%     **前后空格合计恒为 32 个半角位**（半角 = 7.5pt = 0.5em）：
+%     学院 7+7 / 学生姓名 13+15 / 学号 8+13 / 计算机… 9+7 / 数据科学… 6+6 / 人工智能 11+13
+%     —— 即下划线区是**定长 32 半角位 = 16 字 = 240pt 的字段**（官方渲染实测
+%     下划线 220.05→460.5pt，据此坐实），值在其中近似居中；前后的空格数只是
+%     原作者的「配平」手调，视觉上就是「内容在下横线的中间」（用户 2026-10-16 拍板
+%     照这个观感做，不必复刻每行的空格数）。
+%   → 故此处直接用等宽 \makebox{16\ccwd = 240.6pt} 居中放值，\underline 画整条下划线
+%     （连续、也从值下面穿过，与官方一致）。旧版是「按官方空格数左对齐 + 下划线拉到
+%     右边距 290.2pt」，值因此落在下划线中心以左 25pt，观感偏左——已废弃。
+%     「学号」行官方标签尾另有 1 个非下划线空格（渲染下划线起点 227.5），用户拍板
+%     「横线要对齐」，本模板各行一律从标签右缘 220.04 起。
+% 用法：\coverinfo{标签}{值}
+\newcommand{\coverinfo}[2]{%
+  \par\noindent\hspace*{5\ccwd}{\heiti\makebox[4\ccwd][l]{#1}}%
+  \underline{\makebox[16\ccwd][c]{\bfseries #2}}\par}
+\coverinfo{学\hfill 院}{\department}
+\coverinfo{学生姓名}{\studentname}
+\coverinfo{学\hfill 号}{\stuid}
+\coverinfo{专\hfill 业}{\major}
+% 官方样例的「专业」给出 3 行备选（三个专业方向三选一）；模板默认只留 1 行，
+% 以保证封面恰好一页。需要时取消以下两行注释并填上对应专业名：
+% \coverinfo{专\hfill 业}{××××××××}
+% \coverinfo{专\hfill 业}{××××××××}
+\coverinfo{指导教师}{\advisor}
 \par
 }
 
-\vfill
-
-% 撰写日期
-{\zihao{-3}\songti\centering 撰写日期：\submitdate \par}
+% ---- 撰写日期（项17）：宋体小三、居中、固定行距 33 磅 ----
+% 两者之间原本还有 1 个空段（项16，楷体 18pt 单倍行距），此处用 1\baselineskip 近似。
+\vspace{1\baselineskip}
+{\centering\linespread{1}\fontsize{15bp}{33bp}\selectfont 撰写日期：\submitdate\par}
