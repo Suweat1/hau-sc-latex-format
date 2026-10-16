@@ -27,10 +27,13 @@
 {\centering\zihao{-2}\heiti\linespread{1.5}\selectfont\bfseries \thesistitle\par}
 {\centering\zihao{-2}\linespread{1.5}\selectfont\bfseries \thesistitleEN\par}
 
-% ---- 信息行（项9-15）：首行缩进 5 字、1.8 倍行距（15pt 字号 → 32.4pt = 1.8×1.2×15）、
-%      标签黑体小三并在 4 字位内分散对齐、值宋体小三加粗 + 下划线（等宽，右端对齐）
+% ---- 信息行（官方节1/项74-80）：首行缩进 5 字、1.8 倍行距（15pt 字号 → 32.4pt = 1.8×1.2×15）、
+%      标签黑体小三并在 4 字位内分散对齐、值宋体小三加粗 + 下划线（定长字段、值居中）
 %      注：值超过 16 字位时会溢出下划线框，长专业名请自行缩短
-\vspace{2\baselineskip}
+% 上方间距 = 官方节1/项72/73 那**两个空段**（段标记 15pt 黑体、无 w:spacing 即单倍行距）
+% → 2 × 1.2 × 15 = 36pt。旧版写 2\baselineskip = 40.14pt，那是组外遗留的正文五号
+% 状态的 \baselineskip，多 4.14pt（CLAUDE.md 规则 2 的典型坑）。
+\vspace{36pt}
 {
 % 官方 1.8 倍行距（15pt 字号）= 1.8 × 1.2 × 15 = 32.4pt。
 % ⚠ 勿用官方渲染页实测的 49.08pt——那是渲染时「宋体」被替换成 PingFang
@@ -68,7 +71,8 @@
 \par
 }
 
-% ---- 撰写日期（项17）：宋体小三、居中、固定行距 33 磅 ----
-% 两者之间原本还有 1 个空段（项16，楷体 18pt 单倍行距），此处用 1\baselineskip 近似。
-\vspace{1\baselineskip}
+% ---- 撰写日期（官方节1/项82）：宋体小三、居中、固定行距 33 磅 ----
+% 两者之间 = 官方节1/项81 那个**空段**（段标记 18pt 楷体、无 w:spacing 即单倍行距）
+% → 1.2 × 18 = 21.6pt。旧版写 1\baselineskip = 20.07pt（上一段遗留值），少 1.53pt。
+\vspace{21.6pt}
 {\centering\linespread{1}\fontsize{15bp}{33bp}\selectfont 撰写日期：\submitdate\par}

@@ -41,11 +41,11 @@
 % 可选接入推荐的开源字体（两种模式均可叠加）：
 %   dreamhanserif  —— 替换宋体家族的**粗档**（方正小标宋简体的开源替代，见 \zihaobiaosong）；
 %                     常规档不动：正文仍是级联自带的真宋体（用户 2026-10-16 拍板）
-%   zhuquefangsong —— 仿宋（仿宋_GB2312 的开源替代）；默认关闭（观感不如 FandolFang）
 % 语义是「优先使用（若已安装）」：装了才生效，否则留警告并退回原级联。
 % 安装方法见根目录 README.md「推荐的开源中文字体」。
+% 注：曾有 zhuquefangsong 选项（仿宋换朱雀仿宋），已按用户 2026-10-16 决定**删除**——
+%     朱雀仿宋观感不如 TeX Live 自带的 FandolFang，本项目不再提供该选项。
 \DeclareBoolOption[false]{dreamhanserif}
-\DeclareBoolOption[false]{zhuquefangsong}
 % 星号形式：不扫描 \documentclass 的全局选项，避免与 ctex 的 fontset=none 纠缠
 \ProcessKeyvalOptions*
 \ifhau@official
@@ -252,16 +252,9 @@
        加粗处继续用原有宋体自带的粗档；安装方法见 README.md「推荐的开源中文字体」}}
 \fi
 
-% ---- 朱雀仿宋 → 仿宋（兼作 CJK mono）----
-% 家族名实为 "Zhuque Fangsong (technical preview)"，括号使 luaotfload 无法按名检索，
-% 因此只能按**去掉扩展名的文件名**引用；它只有 Regular 一档，BoldFont 指回自身。
-\ifhau@zhuquefangsong
-  \IfFontExistsTF{ZhuqueFangsong-Regular}
-    {\hau@decl@fang{ZhuqueFangsong-Regular}{BoldFont=ZhuqueFangsong-Regular}}
-    {\PackageWarningNoLine{hau-thesis}{已启用 zhuquefangsong，但未找到
-       "ZhuqueFangsong-Regular"（朱雀仿宋只能按文件名检索）。\MessageBreak
-       继续使用原有仿宋级联；安装方法见 README.md「推荐的开源中文字体」}}
-\fi
+% 注：曾在此处实现 zhuquefangsong 选项（把仿宋换成朱雀仿宋），2026-10-16 用户拍板
+% **连同选项一起删除**——朱雀仿宋观感不如 TeX Live 自带的 FandolFang，本项目不再提供。
+% 若将来想换仿宋，照 README「方式二：手动改源码」在仿宋级联之后追加 \hau@decl@fang 覆盖即可。
 
 % ---- 字体切换命令（引用上面的声明，与主字体永远一致）----
 \newcommand{\songti}{\CJKfamily{hausong}}

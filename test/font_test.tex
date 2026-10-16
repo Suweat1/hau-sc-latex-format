@@ -2,7 +2,7 @@
 % 加载与主模板完全相同的字体逻辑（../src/hau-thesis.sty，portable 模式），
 % 报告模板在本机实际选用的字体（级联短路结果，唯一权威），
 % 并检测 official（送审）模式的字体候选是否就绪，
-% 以及推荐的开源字体（梦源宋体 / 朱雀仿宋）是否已按根目录 README.md 装好。
+% 以及推荐的开源字体（梦源宋体）是否已按根目录 README.md 装好。
 % 编译：latexmk font_test.tex（test/.latexmkrc 已将 ../src 加入 TEXINPUTS）
 \documentclass[a4paper,fontset=none]{ctexart}
 \usepackage[portable]{hau-thesis}
@@ -139,25 +139,16 @@ Wn = 250 + 25$\times$(n$-$1)，故 \textbf{W7 = 400 = 常规宋体}，
   \hline
    & Dream Han Serif CN W12（\textbf{模板默认用它作宋体粗档}） & \officialcheck{Dream Han Serif CN W12} \\
   \hline
-  朱雀仿宋 & ZhuqueFangsong-Regular（须用文件名） & \officialcheck{ZhuqueFangsong-Regular} \\
-  \hline
 \end{tabular}
 \end{center}
 
-两点易踩的坑：
+一个易踩的坑：中文名\textbf{一律查不到}。「梦源宋体 CN」在 luaotfload 索引里不存在，
+只能用拉丁名 \texttt{Dream Han Serif CN}。
 
-\begin{itemize}
-  \item 中文名\textbf{一律查不到}。「梦源宋体 CN」「朱雀仿宋」在 luaotfload 索引里都不存在，
-        只能用拉丁名或文件名。
-  \item 朱雀仿宋的家族名实为 \texttt{Zhuque Fangsong (technical preview)}，
-        名字中的括号会使 luaotfload 无法按名检索，因此只能写成去掉扩展名的文件名
-        \texttt{ZhuqueFangsong-Regular}。
-\end{itemize}
-
-两款字体\textbf{都不参与本文件的字体选择}。模板里 \texttt{src/main.tex} 已默认带
-\texttt{dreamhanserif}（只换宋体的\textbf{粗档}＝小标宋替代，正文宋体不动）；
-\texttt{zhuquefangsong} 默认关闭。两个选项都是「已安装才生效」，未装只留警告并退回
-原有级联。安装与字重选择见根目录 \texttt{README.md}「推荐的开源中文字体」。
+梦源宋体\textbf{不参与本文件的字体选择}（本文件用 \texttt{[portable]} 加载，没带
+\texttt{dreamhanserif}）。模板里 \texttt{src/main.tex} 已默认带上该选项，它只换宋体的
+\textbf{粗档}（＝方正小标宋简体的替代），正文宋体不动；未装只留一条警告并退回原有级联。
+安装与字重选择见根目录 \texttt{README.md}「推荐的开源中文字体」。
 
 \subsection*{字体渲染验证}
 

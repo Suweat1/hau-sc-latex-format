@@ -10,7 +10,7 @@ latexmk font_test.tex     # 2. 字体可用性（宋/黑/楷/仿/西文/等宽 +
 
 两项都无报错、PDF 正常输出，即可编译 `src/main.tex`。
 
-> **想装推荐的开源字体**（梦源宋体、朱雀仿宋）请看**根目录 [`README.md`](../README.md) 的「推荐的开源中文字体」一节**——那里有下载地址、字重选择和各平台安装步骤。本文件只解释「不装任何额外字体时，模板在各平台靠什么字体兜底」。
+> **想装推荐的开源字体**（梦源宋体）请看**根目录 [`README.md`](../README.md) 的「推荐的开源中文字体」一节**——那里有下载地址、字重选择和各平台安装步骤。本文件只解释「不装任何额外字体时，模板在各平台靠什么字体兜底」。
 
 ## font_test.tex 的输出怎么读
 
@@ -21,7 +21,7 @@ latexmk font_test.tex     # 2. 字体可用性（宋/黑/楷/仿/西文/等宽 +
 - 若「模板实际选用」=「首选（TeX Live 自带）」→ 没有任何回退，跨平台结果可复现。
 - 若两者不同 → 发生了系统字体回退，编译日志里会有对应的 `PackageWarning`，**这一版不建议用于送审终稿**（送审请切到 official 模式，见下）。
 
-> ⚠ `font_test.tex` 自身以 portable 模式加载，且**没有**启用 `dreamhanserif` / `zhuquefangsong` 选项。所以如果你在 `main.tex` 里开了这两个选项，这里显示的仍是 TeX Live 的 Fandol——**以 `main.log` 的字体汇总行为准**，或临时把同样的选项加到 `font_test.tex` 的 `\usepackage` 行再看。
+> ⚠ `font_test.tex` 自身以 `[portable]` 加载，**没有**跟 `main.tex` 一样带上 `dreamhanserif` 选项。所以它显示的是「不用梦源宋体时」的级联结果——**以 `main.log` 的字体汇总行为准**，或临时把同样的选项加到 `font_test.tex` 的 `\usepackage` 行再看。
 
 ### 「official 候选检测」表
 
@@ -29,7 +29,7 @@ official（送审）模式的判定规则是**每族任一候选 OK 即合规**�
 
 ### 「推荐开源字体检测」表
 
-只报告梦源宋体、朱雀仿宋是否已安装，**不参与任何字体选择**。这两款字体不装也不影响编译。
+只报告梦源宋体是否已安装、装的是哪几档字重，**不参与任何字体选择**。不装也不影响编译。
 
 ## 字体级联：优先用什么，没有了回退到什么
 
@@ -48,10 +48,10 @@ official（送审）模式的判定规则是**每族任一候选 OK 即合规**�
 
 | 家族（用途） | 优先级链 | 全缺时 |
 |---|---|---|
-| **宋体**（正文、封面、目录、表格内容） | ① `FandolSong` → ② `SimSun` → ③ `Songti SC` → ④ `STSong` → ⑤ `Noto Serif CJK SC`〔**仅 portable**〕 | official 到 ④ 止；**全缺 → 编译报错** |
+| **宋体**（正文、封面、目录、表格内容、**代码块里的中文**） | ① `FandolSong` → ② `SimSun` → ③ `Songti SC` → ④ `STSong` → ⑤ `Noto Serif CJK SC`〔**仅 portable**〕 | official 到 ④ 止；**全缺 → 编译报错** |
 | **黑体**（各级标题、关键词） | ① `FandolHei` → ② `SimHei` → ③ `Heiti SC` → ④ `STHeiti` → ⑤ `Noto Sans CJK SC`〔**仅 portable**〕 | 同宋体 |
 | **楷体**（图注、表注） | ① `FandolKai` → ② `KaiTi` → ③ `Kaiti SC` → ④ `STKaiti` → ⑤ `AR PL KaitiM GB` → ⑥ `AR PL UKai CN` | **两模式共用整条链**；全缺 → 编译报错 |
-| **仿宋**（声明/授权书正文、CJK 等宽） | ① `FandolFang` → ② `仿宋_GB2312` → ③ `FangSong` → ④ `STFangsong` | **两模式共用整条链**；全缺 → 编译报错 |
+| **仿宋**（**只用于**声明/授权书两页正文） | ① `FandolFang` → ② `仿宋_GB2312` → ③ `FangSong` → ④ `STFangsong` | **两模式共用整条链**；全缺 → 编译报错 |
 | **西文、数字**（正文里的数字/字母） | ① `TeX Gyre Termes` → ② `Times New Roman` → ③ `Liberation Serif`〔**仅 portable**〕 → ④ `DejaVu Serif`〔**仅 portable**〕 | official 到 ② 止；**全缺 → 编译报错** |
 | **代码块等宽** | ① `Inconsolatazi4` → ② `FiraMono` → ③ `Menlo` → ④ `Consolas` → ⑤ `Latin Modern Mono` | **永不失败**：末位 LM Mono 是 TeX Live 自带，只留 `PackageWarning` |
 
@@ -78,7 +78,8 @@ official（送审）模式的判定规则是**每族任一候选 OK 即合规**�
 
 - 上表的系统自带情况**随发行版/系统版本变化**（Windows 各版本预装字体集不完全一致，macOS 见下节）。**以 `font_test.tex` 在你机器上的实测结果为准**——本表的作用是判断「某族 MISSING 时该去哪儿补」。
 - **注意一个易混点**：Windows 自带的 `FangSong`（仿宋，`simfang.ttf`）与官方样例要求的 `仿宋_GB2312` **不是同一款文件**；链里 `仿宋_GB2312` 排在 `FangSong` 前面，装了它就优先用它。
-- 推荐开源字体（梦源宋体、朱雀仿宋）**不在上述六条链里**。它们是**可选的链首覆盖**：在 `main.tex` 加上宏包选项 `dreamhanserif` / `zhuquefangsong` 后，命中时插到「宋体」「仿宋」两条链的**最前面**（原有级联原样保留作兜底）；字体没装则只留 `PackageWarning` 并退回原链，不产生新的编译失败点。详见 [`../README.md`](../README.md#推荐的开源中文字体)。
+- 推荐开源字体（梦源宋体）**不在上述六条链里**，它是**可选的粗档覆盖**：`main.tex` 已默认带上宏包选项 `dreamhanserif`，命中时把**宋体家族的加粗档**指向梦源宋体 W12/W16（**常规档不动**——正文仍是 FandolSong 等真宋体；原有的 `BoldFont=FandolSong-Bold` 兜底原样保留，找不到粗档就退回它）。字体没装则只留一条 `PackageWarning`，不产生新的编译失败点。详见 [`../README.md`](../README.md#推荐的开源中文字体)。
+- **CJK 等宽**（`\texttt` 与代码块里的中文）挂在**宋体**链上，不单独成链、也不跟仿宋走（2026-10-16 前是跟仿宋共用的，会让正文代码块的中文变仿宋，已解耦）。
 
 ### macOS：字体「在」但 LaTeX 查不到（AssetsV2 资产库）
 
@@ -102,14 +103,7 @@ macOS 上有一类**看得见文件、却 `\IfFontExistsTF` 报 MISSING** 的字
 
 > **本项目不需要这样做。** 楷体/仿宋这两个家族**平时根本不会回退**——级联第一级的 `FandolKai` / `FandolFang` 在 TeX Live 装全时必然命中，全平台可用，这正是模板的既定方案。下面只是解释「为什么明明有字体却报 MISSING」，供你理解现象，**不要**为了消掉那两个 MISSING 去动系统字体。
 
-如果你出于别的原因确实想让 LaTeX 用上 macOS 自带的楷体/仿宋，把文件放进 luaotfload 会扫描的目录即可（`~/Library/Fonts/`，用户级、可逆）：
-
-```bash
-cp "/System/Library/AssetsV2/PreinstalledAssetsV2/InstallWithOs/com_apple_MobileAsset_Font7/"*/AssetData/{Kaiti.ttc,STFANGSO.ttf} ~/Library/Fonts/
-luaotfload-tool --update
-```
-
-（不建议把 `Path=` 写进模板：`AssetsV2` 路径里的哈希串会随系统更新变化，很脆弱。）
+> 想让 LaTeX 认到它们，理论上只需把文件放进 luaotfload 会扫描的目录（`~/Library/Fonts/`）——但**本项目不需要、也不建议**这么做：楷体/仿宋在级联第一级就被 Fandol 命中了，动系统字体只会让跨机器结果不再一致。（同样别把 `Path=` 写进模板：`AssetsV2` 路径里的哈希串会随系统更新变化。）
 
 注意 `Kai.ttf`（家族名 `Kai`，PS 名 `SIL-Kai-Reg-Jian`）是**另一款**字体，不是级联里的 `Kaiti SC`。
 
@@ -120,10 +114,9 @@ luaotfload-tool --update
 | 字体 | URO 覆盖 | Ext-A 扩展区 |
 |---|---|---|
 | Fandol 系列（TeX Live） | 7943 | 0 |
-| 朱雀仿宋 | 11009 | 79 |
-| 梦源宋体 W6 | **20992（URO 全区）** | 6592 |
+| 梦源宋体 | **20992（URO 全区）** | 6592 |
 
-Fandol 与朱雀仿宋都只覆盖 GB2312 量级的常用字。论文里若出现冷僻字（人名、地名、动植物名、方言用字），可能渲染为空白或方框——此时改用梦源宋体是唯一接近全覆盖的开源选择（详见根 README）。
+Fandol 只覆盖 GB2312 量级的常用字（约 7900 字）。论文里若出现冷僻字（人名、地名、动植物名、方言用字），可能渲染为空白或方框——此时改用梦源宋体是接近全覆盖的开源选择（详见根 README）。
 
 ## 某族全缺怎么办
 
@@ -142,4 +135,4 @@ luaotfload-tool --update
 
 多数情况下首次编译会自动重建索引（日志里会看到 `luaotfload | db : Reload initiated`）；只有在编译报「找不到字体」时才需要手动执行。刷新后重跑 `latexmk font_test.tex` 确认状态变为 OK。
 
-> ⚠ 只装梦源宋体的**单档**字重、又不在源码里指定 `BoldFont` 时，`\bfseries` 会**静默失效**（不报错、不用伪粗，直接沿用常规字重）——封面子标题、声明页标题这些「宋体加粗」的地方会显得偏细、版式失真。替换方法（含 `BoldFont` 写法）见根 README。
+> ⚠ 梦源宋体**只作粗档用**（`dreamhanserif` 把宋体家族的 `BoldFont` 指向 W12/W16）。所以装了它却**没有 W12/W16 这类粗档**时，宏包会留一条警告并让加粗处退回宋体的自带粗档（`FandolSong-Bold`）——不报错、不影响编译，只是封面「本科生毕业论文（设计）」的小标宋观感差一些。补装 W12 或 W16 即可消除。
